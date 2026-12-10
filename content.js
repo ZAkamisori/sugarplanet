@@ -11,8 +11,13 @@ window.siteContent = {
   title: 'NOVELS',
   subtitle: '連載小説・各話一覧',
   url: 'https://zakamisori.github.io/sugarplanet/novels.html'
+},
+  {
+  title: 'GAME',
+  subtitle: 'ゲルハルトの護衛任務（原作小説のゲーム）',
+  url: 'https://zakamisori.github.io/sugarplanet/games/gerhard-escort/'
 }
   ],
   // 公開前に変更
-  news: [{ text: ' 「路地裏で拾った犬が、大企業のCEOでした①」アップしました' }]
+  news: [{ text: ' ゲーム「ゲルハルトの護衛任務」を公開しました' }, { text: ' 「路地裏で拾った犬が、大企業のCEOでした①」アップしました' }]
 };

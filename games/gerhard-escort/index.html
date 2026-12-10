@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3b8d3">
+<meta name="description" content="一次創作小説をもとにしたゲーム「ゲルハルトの護衛任務」です。原作小説へのリンクからも読めます。">
+<title>ゲルハルトの護衛任務 | 砂糖惑星</title>
+<style>
+:root{--pink:#f3b8d3;--blue:#283bbc;--ink:#252a67;--cream:#fff5e9;--yellow:#fbe986}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pink);color:var(--ink);font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',sans-serif;display:flex;flex-direction:column;height:100dvh}
+.site-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.site-bar a{display:inline-block;color:var(--ink);text-decoration:none;background:var(--yellow);border:1px solid var(--ink);border-radius:50px;padding:8px 16px;box-shadow:3px 4px 0 var(--blue);white-space:nowrap}
+.site-bar .site-name{letter-spacing:.12em}
+.stage{flex:1;min-height:0;display:grid;place-items:center}
+.origin-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:13px;font-weight:700;text-align:center}
+.origin-bar a{color:var(--blue)}
+/* --- ゲーム本体（元の配色・レイアウトを維持） --- */
+#game{height:100%;aspect-ratio:360/680;max-width:100vw;position:relative;overflow:hidden;background:#242638;color:#f9e7bb;font:15px system-ui}
+#game canvas{display:block;width:100%;height:100%;touch-action:none}
+#game header,#game footer,#game section{position:absolute;left:0;right:0;padding:16px}
+#game header{top:0;background:linear-gradient(#10101eee,transparent);pointer-events:none}
+#game h1{font-size:16px;margin:0 0 8px}
+#game meter{width:62%;accent-color:#dc719a}
+#game footer{bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(transparent,#10101e);padding-bottom:max(16px,env(safe-area-inset-bottom));touch-action:none}
+#game button{font:inherit;color:inherit;border:1px solid #ad9361;background:#22243b;padding:10px 14px;min-height:44px;border-radius:7px;touch-action:none}
+#game #shield{min-width:90px}
+#game #shield.ready{box-shadow:inset 0 0 12px #679fd0}
+#game footer.left{flex-direction:row-reverse}
+#game section{bottom:3%;text-align:center;background:#10101edb}
+#game section h2{margin:0 0 8px}
+#game [hidden]{display:none!important}
+#game #dialogue{bottom:0;text-align:left;padding:18px 20px max(18px,env(safe-area-inset-bottom));background:#171727f5;border-top:1px solid #ad9361}
+#game #battle-line,#game #hit-line{position:absolute;left:50%;top:39%;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;background:#171727f5;border:1px solid #ad9361;border-radius:5px;pointer-events:none}
+#game #hit-line{top:32%;left:76%}
+#game #breakthrough{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:1;padding:8px 26px;background:#171727ed;border-block:2px solid #edc36a;color:#ffedb6;font-size:32px;font-weight:bold;white-space:nowrap;pointer-events:none}
+#game #distance{display:block;margin-top:4px}
+#game #dialogue h2{font-size:14px;color:#e9ba79}
+#game #dialogue p{font-size:16px;line-height:1.65;margin:8px 0 14px}
+#game #advance{display:block;margin-left:auto}
+#game #panel.complete{bottom:0;padding:36px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#10101e 58%)}
+#game #panel.complete h2{margin-bottom:10px}
+@media (max-width:600px){.site-bar{font-size:11px}.site-bar a{padding:7px 11px}.origin-bar{font-size:12px}}
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="サイト内ナビゲーション">
+<a href="../../">← 砂糖惑星へ戻る</a>
+<span class="site-name">SUGAR PLANET</span>
+<a href="https://novel18.syosetu.com/n1316mw/" target="_blank" rel="noopener noreferrer">原作小説を読む</a>
+</nav>
+<div class="stage">
+<main id="game">
+<canvas width="360" height="680" aria-label="門界庁の廊下"></canvas>
+<header><h1>ゲルハルトの護衛任務</h1><label>エリオス <meter id="boss" min="0" max="30" value="30"></meter></label> <span id="life"></span><output id="distance">ゴールまで 36 m</output></header>
+<div id="battle-line" aria-live="polite" hidden>調子に乗るなよ…！</div>
+<div id="hit-line" hidden>クソッ</div>
+<div id="breakthrough" role="status" hidden>突破！</div>
+<footer><button id="hand" aria-label="バリアボタンの位置を切り替える">持ち手</button><span>← 横にドラッグ →</span><button id="shield">バリア</button></footer>
+<section id="panel"><h2 id="heading">門界庁の廊下</h2><p id="hint">横にドラッグで移動。種は自動発射。<br>タップか上スワイプで光弾を反射。</p><button id="start">護衛任務を始める</button></section>
+<section id="dialogue" aria-labelledby="speaker" hidden>
+<h2 id="speaker">エリオス</h2><p id="line"></p><button id="advance">タップで進む</button>
+</section>
+</main>
+</div>
+<footer class="origin-bar">
+<span>原作小説：</span><a href="https://novel18.syosetu.com/n1316mw/" target="_blank" rel="noopener noreferrer">原作小説を読む（外部サイト／年齢確認があります）</a>
+<span>／</span><a href="../../novels.html">砂糖惑星の小説一覧</a>
+</footer>
+<script src="elios-geometry.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
