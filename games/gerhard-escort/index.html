@@ -1,74 +1,206 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3b8d3">
-<meta name="description" content="一次創作小説をもとにしたゲーム「ゲルハルトの護衛任務」です。原作小説へのリンクからも読めます。">
-<title>ゲルハルトの護衛任務 | 砂糖惑星</title>
-<style>
-:root{--pink:#f3b8d3;--blue:#283bbc;--ink:#252a67;--cream:#fff5e9;--yellow:#fbe986}
-*{box-sizing:border-box}
-body{margin:0;background:var(--pink);color:var(--ink);font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',sans-serif;display:flex;flex-direction:column;height:100dvh}
-.site-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:13px;font-weight:800;letter-spacing:.08em}
-.site-bar a{display:inline-block;color:var(--ink);text-decoration:none;background:var(--yellow);border:1px solid var(--ink);border-radius:50px;padding:8px 16px;box-shadow:3px 4px 0 var(--blue);white-space:nowrap}
-.site-bar .site-name{letter-spacing:.12em}
-.stage{flex:1;min-height:0;display:grid;place-items:center}
-.origin-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:13px;font-weight:700;text-align:center}
-.origin-bar a{color:var(--blue)}
-/* --- ゲーム本体（元の配色・レイアウトを維持） --- */
-#game{height:100%;aspect-ratio:360/680;max-width:100vw;position:relative;overflow:hidden;background:#242638;color:#f9e7bb;font:15px system-ui}
-#game canvas{display:block;width:100%;height:100%;touch-action:none}
-#game header,#game footer,#game section{position:absolute;left:0;right:0;padding:16px}
-#game header{top:0;background:linear-gradient(#10101eee,transparent);pointer-events:none}
-#game h1{font-size:16px;margin:0 0 8px}
-#game meter{width:62%;accent-color:#dc719a}
-#game footer{bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(transparent,#10101e);padding-bottom:max(16px,env(safe-area-inset-bottom));touch-action:none}
-#game button{font:inherit;color:inherit;border:1px solid #ad9361;background:#22243b;padding:10px 14px;min-height:44px;border-radius:7px;touch-action:none}
-#game #shield{min-width:90px}
-#game #shield.ready{box-shadow:inset 0 0 12px #679fd0}
-#game footer.left{flex-direction:row-reverse}
-#game section{bottom:3%;text-align:center;background:#10101edb}
-#game section h2{margin:0 0 8px}
-#game [hidden]{display:none!important}
-#game #dialogue{bottom:0;text-align:left;padding:18px 20px max(18px,env(safe-area-inset-bottom));background:#171727f5;border-top:1px solid #ad9361}
-#game #battle-line,#game #hit-line{position:absolute;left:50%;top:39%;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;background:#171727f5;border:1px solid #ad9361;border-radius:5px;pointer-events:none}
-#game #hit-line{top:32%;left:76%}
-#game #breakthrough{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:1;padding:8px 26px;background:#171727ed;border-block:2px solid #edc36a;color:#ffedb6;font-size:32px;font-weight:bold;white-space:nowrap;pointer-events:none}
-#game #distance{display:block;margin-top:4px}
-#game #dialogue h2{font-size:14px;color:#e9ba79}
-#game #dialogue p{font-size:16px;line-height:1.65;margin:8px 0 14px}
-#game #advance{display:block;margin-left:auto}
-#game #panel.complete{bottom:0;padding:36px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#10101e 58%)}
-#game #panel.complete h2{margin-bottom:10px}
-@media (max-width:600px){.site-bar{font-size:11px}.site-bar a{padding:7px 11px}.origin-bar{font-size:12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3b8d3">
+  <meta name="description" content="砂糖惑星のミニゲーム『ゲルハルトの護衛任務』。リスのゲルハルトがヴァルゼンのもとへ向かうアクションゲームです。">
+  <title>ゲルハルトの護衛任務 | 砂糖惑星</title>
+  <style>
+    :root {
+      --pink: #f3b8d3;
+      --light-pink: #ffe3ee;
+      --peach: #ffcfda;
+      --rose: #b65f86;
+      --blue: #283bbc;
+      --ink: #252a67;
+      --cream: #fff5e9;
+      --yellow: #fbe986;
+      --lavender: #e8e0f8;
+      --outline: #c388a4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--pink);
+      background-image: radial-gradient(#fff5e975 1.5px, transparent 1.5px), radial-gradient(#ca86a745 1px, transparent 1px);
+      background-position: 0 0, 21px 21px;
+      background-size: 42px 42px;
+      color: var(--ink);
+      font: 15px/1.85 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #ff6da8; outline-offset: 4px; }
+    button { cursor: pointer; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 20px 30px 40px; }
+    .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin: 0 0 18px; }
+    .wordmark { color: var(--ink); font: 700 13px/1.2 Georgia, serif; letter-spacing: .19em; text-decoration: none; }
+    .wordmark span { display: inline-block; margin-right: 7px; color: var(--blue); font-size: 19px; vertical-align: -1px; }
+    .back-link { font-size: 12px; font-weight: 800; text-decoration: none; padding: 6px 10px; border-bottom: 1px solid var(--ink); }
+    .back-link:hover { color: var(--blue); }
+    .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 414px); align-items: start; gap: clamp(28px, 4vw, 62px); }
+    .intro-card { position: relative; z-index: 0; margin-top: 40px; padding: clamp(30px, 3.5vw, 48px); border: 1px solid var(--outline); border-radius: 12px 56px 12px 12px; background: var(--cream); box-shadow: 8px 9px 0 #bb759763; }
+    .intro-card::after { content: '✦'; position: absolute; top: -23px; right: 35px; color: var(--blue); font-size: 53px; transform: rotate(-12deg); }
+    .kicker { margin: 0 0 14px; font: italic bold 13px Georgia, serif; letter-spacing: .22em; color: var(--rose); }
+    .game-title { margin: 0; color: var(--ink); font-size: clamp(29px, 3.2vw, 45px); letter-spacing: .04em; line-height: 1.4; font-weight: 900; }
+    .title-decoration { margin: 15px 0 21px; display: flex; align-items: center; gap: 12px; color: var(--rose); font: 17px Georgia, serif; }
+    .title-decoration::before, .title-decoration::after { content: ''; height: 1px; background: #d8a6bd; flex: 1; }
+    .pitch { margin: 0 0 23px; font-size: 15px; line-height: 2.05; }
+    .pitch strong { color: var(--blue); }
+    .play-now { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 27px; margin: 1px 0 27px; color: #fff; background: var(--blue); border-radius: 999px; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 4px 4px 0 #a493c6; transition: transform .15s, box-shadow .15s; }
+    .play-now:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 #a493c6; }
+    .intro-divider { height: 1px; background: #ddb2c6; margin: 0 0 24px; }
+    .mini-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 15px; font-size: 15px; letter-spacing: .05em; font-weight: 900; }
+    .mini-heading::before { content: '✿'; font-size: 21px; color: var(--rose); }
+    .controls { display: grid; gap: 11px; margin: 0 0 27px; }
+    .controls-item { display: grid; grid-template-columns: 91px 1fr; gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.65; }
+    .controls-label { color: var(--blue); font-weight: 800; }
+    .controls-note { margin: -12px 0 28px; font-size: 11px; color: #71647a; }
+    .original-box { padding: 17px 19px; background: var(--lavender); border: 1px solid #bdadd4; border-radius: 16px; }
+    .original-box .overline { display: block; margin-bottom: 5px; font: 700 11px Georgia, serif; letter-spacing: .15em; }
+    .original-box a { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 800; font-size: 14px; text-underline-offset: 3px; }
+    .original-box p { margin: 6px 0 0; color: #64596e; font-size: 11px; }
+    .credits { margin: 24px 0 0; color: #777080; font-size: 11px; line-height: 1.8; }
+    .game-column { min-width: 0; }
+    .frame-top { display: flex; align-items: center; justify-content: space-between; color: var(--ink); gap: 8px; padding: 0 6px 9px; }
+    .frame-top .eyebrow { font: 800 12px Georgia, serif; letter-spacing: .15em; }
+    .frame-top .stars { color: #ad5384; letter-spacing: .3em; }
+    .console { position: relative; background: var(--cream); border: 2px solid var(--ink); border-radius: 32px 32px 26px 26px; padding: 21px 20px 17px; box-shadow: 7px 9px 0 #7c538586; }
+    .console::before { content: ''; display: block; height: 7px; width: 58px; border: 1px solid #a6819f; border-radius: 999px; background: #ffe1ed; margin: -4px auto 13px; }
+    .screen-outer { margin: 0 auto; padding: 7px; width: 100%; max-width: 374px; border-radius: 13px; background: #322d49; box-shadow: inset 0 0 0 2px #4f4162; }
+    #game { position: relative; width: 100%; aspect-ratio: 360 / 680; overflow: hidden; border-radius: 7px; isolation: isolate; background: #242638; color: #f9e7bb; font: 15px/1.4 system-ui, sans-serif; }
+    #game canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #game header, #game footer, #game section { position: absolute; left: 0; right: 0; padding: 16px; }
+    #game header { top: 0; background: linear-gradient(#10101eee, transparent); pointer-events: none; }
+    #game h1 { font-size: 16px; margin: 0 0 8px; }
+    #game meter { width: 62%; accent-color: #dc719a; }
+    #game footer { bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: linear-gradient(transparent,#10101e); padding-bottom: max(16px,env(safe-area-inset-bottom)); touch-action: none; }
+    #game button { font: inherit; color: inherit; border: 1px solid #e0b6ce; background: #2b2642; padding: 10px 14px; min-height: 44px; border-radius: 10px; touch-action: none; transition: background .15s; }
+    #game button:hover { background: #483b65; }
+    #game #shield { min-width: 90px; font-weight: 800; border-color: #fbe986; }
+    #game #shield.ready { box-shadow: inset 0 0 12px #679fd0, 0 0 0 1px #fbe98650; }
+    #game footer.left { flex-direction: row-reverse; }
+    #game section { bottom: 3%; text-align: center; background: #151326e8; }
+    #game section h2 { margin: 0 0 8px; font-size: 19px; }
+    #game section p { font-size: 13px; line-height: 1.7; }
+    #game [hidden] { display: none !important; }
+    #game #panel { width: calc(100% - 24px); left: 12px; right: 12px; bottom: 13%; padding: 24px 16px; border: 1px solid #e7bbcd; border-radius: 18px; box-shadow: 0 6px 30px #0005; backdrop-filter: blur(4px); }
+    #game #start { margin-top: 4px; background: var(--yellow); color: #222852; border: 1px solid #ffeec6; padding: 12px 18px; min-width: 190px; font-weight: 800; border-radius: 999px; }
+    #game #start:hover { background: #fff3a1; }
+    #game #dialogue { bottom: 0; text-align: left; padding: 18px 20px max(18px,env(safe-area-inset-bottom)); background: #171727f5; border-top: 1px solid #e0b6ce; }
+    #game #battle-line, #game #hit-line { position: absolute; left: 50%; top: 39%; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; background: #171727f5; border: 1px solid #ad9361; border-radius: 5px; pointer-events: none; }
+    #game #hit-line { top: 32%; left: 76%; }
+    #game #breakthrough { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); z-index: 1; padding: 8px 26px; background: #171727ed; border-block: 2px solid #edc36a; color: #ffedb6; font-size: 32px; font-weight: bold; white-space: nowrap; pointer-events: none; }
+    #game #distance { display: block; margin-top: 4px; }
+    #game #dialogue h2 { font-size: 14px; color: #e9ba79; }
+    #game #dialogue p { font-size: 16px; line-height: 1.65; margin: 8px 0 14px; }
+    #game #advance { display: block; margin-left: auto; }
+    #game #panel.complete { bottom: 0; padding: 36px 16px max(16px,env(safe-area-inset-bottom)); background: linear-gradient(transparent,#10101e 58%); width: 100%; left: 0; right: 0; border: none; border-radius: 0; }
+    #game #panel.complete h2 { margin-bottom: 10px; }
+    .console-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 3px 0; font: 700 10px Georgia, serif; color: #7c6a82; letter-spacing: .14em; }
+    .console-bottom .dots { display: flex; gap: 5px; }
+    .console-bottom .dots i { width: 9px; height: 9px; display: block; border-radius: 50%; background: #d68da9; border: 1px solid #b97892; }
+    .console-bottom .dots i:nth-child(2) { background: var(--yellow); }
+    .console-bottom .dots i:nth-child(3) { background: var(--blue); }
+    .site-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: 35px; padding: 17px 5px; border-top: 1px solid #c686a9; font-size: 11px; color: #675777; }
+    .site-bottom a { text-underline-offset: 3px; }
+    @media (max-width: 850px) {
+      .shell { max-width: 650px; padding: 12px 19px 27px; }
+      .site-nav { margin-bottom: 10px; }
+      .game-layout { display: flex; flex-direction: column; gap: 23px; }
+      .intro-card { display: contents; }
+      .intro-main { width: 100%; position: relative; padding: 20px 20px 13px; background: var(--cream); border: 1px solid var(--outline); border-radius: 12px 32px 12px 12px; box-shadow: 4px 5px 0 #bb759763; }
+      .intro-main .kicker { font-size: 11px; margin-bottom: 5px; }
+      .game-title { font-size: clamp(23px, 6vw, 34px); }
+      .title-decoration { margin: 6px 0 9px; }
+      .pitch { font-size: 12px; line-height: 1.85; margin: 0 0 14px; }
+      .play-now { margin: 0; padding: 9px 21px; font-size: 12px; }
+      .details { order: 3; width: 100%; background: var(--cream); border: 1px solid var(--outline); border-radius: 20px; padding: 24px 22px; }
+      .intro-divider { margin-bottom: 18px; }
+      .game-column { order: 2; align-self: center; width: min(100%, 408px); }
+      .intro-card::after { content: none; }
+      .console { padding: 16px 13px 14px; border-radius: 25px; box-shadow: 5px 7px 0 #7c538586; }
+      .screen-outer { padding: 5px; max-width: 360px; }
+      .frame-top { padding: 0 6px 6px; }
+      .site-bottom { margin-top: 25px; }
+    }
+    @media (max-width: 420px) {
+      .shell { padding: 10px 13px 22px; }
+      .wordmark { font-size: 11px; }
+      .back-link { font-size: 11px; }
+      .intro-main { padding: 17px 16px 15px; }
+      .game-title { letter-spacing: 0; }
+      .pitch { font-size: 11px; }
+      .console { padding: 13px 9px 12px; }
+      #game { font-size: 14px; }
+      #game footer { padding-left: 10px; padding-right: 10px; }
+      #game #panel { bottom: 12%; }
+      .site-bottom { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .play-now, #game button { transition: none; }
+    }
+  </style>
 </head>
 <body>
-<nav class="site-bar" aria-label="サイト内ナビゲーション">
-<a href="../../">← 砂糖惑星へ戻る</a>
-<span class="site-name">SUGAR PLANET</span>
-<a href="https://novel18.syosetu.com/n1316mw/" target="_blank" rel="noopener noreferrer">原作小説を読む</a>
-</nav>
-<div class="stage">
-<main id="game">
-<canvas width="360" height="680" aria-label="門界庁の廊下"></canvas>
-<header><h1>ゲルハルトの護衛任務</h1><label>エリオス <meter id="boss" min="0" max="30" value="30"></meter></label> <span id="life"></span><output id="distance">ゴールまで 36 m</output></header>
-<div id="battle-line" aria-live="polite" hidden>調子に乗るなよ…！</div>
-<div id="hit-line" hidden>クソッ</div>
-<div id="breakthrough" role="status" hidden>突破！</div>
-<footer><button id="hand" aria-label="バリアボタンの位置を切り替える">持ち手</button><span>← 横にドラッグ →</span><button id="shield">バリア</button></footer>
-<section id="panel"><h2 id="heading">門界庁の廊下</h2><p id="hint">横にドラッグで移動。種は自動発射。<br>タップか上スワイプで光弾を反射。</p><button id="start">護衛任務を始める</button></section>
-<section id="dialogue" aria-labelledby="speaker" hidden>
-<h2 id="speaker">エリオス</h2><p id="line"></p><button id="advance">タップで進む</button>
-</section>
-</main>
-</div>
-<footer class="origin-bar">
-<span>原作小説：</span><a href="https://novel18.syosetu.com/n1316mw/" target="_blank" rel="noopener noreferrer">原作小説を読む（外部サイト／年齢確認があります）</a>
-<span>／</span><a href="../../novels.html">砂糖惑星の小説一覧</a>
-</footer>
-<script src="elios-geometry.js"></script>
-<script src="game.js"></script>
+  <div class="shell">
+    <nav class="site-nav" aria-label="サイト内ナビゲーション">
+      <a class="wordmark" href="../../"><span aria-hidden="true">✦</span>SUGAR PLANET</a>
+      <a class="back-link" href="../../">← ホームへ戻る</a>
+    </nav>
+
+    <div class="game-layout">
+      <div class="intro-card">
+        <div class="intro-main">
+          <p class="kicker">A LITTLE SQUIRREL ADVENTURE</p>
+          <h1 class="game-title">ゲルハルトの<br>護衛任務</h1>
+          <div class="title-decoration" aria-hidden="true">✦ ♡ ✦</div>
+          <p class="pitch">ヴァルゼンのもとへ向かうリスの<strong>ゲルハルト</strong>。<br>ところが、行く手には<strong>エリオス</strong>が立ちはだかって――？<br>種を飛ばし、光弾をバリアで跳ね返す、小さなアクションゲームです。</p>
+          <a class="play-now" href="#play">ゲームを遊ぶ <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="details">
+          <div class="intro-divider" aria-hidden="true"></div>
+          <h2 class="mini-heading">あそびかた</h2>
+          <div class="controls">
+            <div class="controls-item"><span class="controls-label">移動</span><span>左右ドラッグ ／ ← → キー</span></div>
+            <div class="controls-item"><span class="controls-label">攻撃</span><span>種は自動で発射されます</span></div>
+            <div class="controls-item"><span class="controls-label">バリア</span><span>ボタン ／ 上スワイプ ／ Space</span></div>
+          </div>
+          <p class="controls-note">※ バリアは使用後、少し時間を置くと再使用できます。</p>
+          <div class="original-box">
+            <span class="overline">ORIGINAL STORY</span>
+            <a href="https://novel18.syosetu.com/n1316mw/" target="_blank" rel="noopener noreferrer">原作小説を読む <span aria-hidden="true">↗</span></a>
+            <p>外部サイト（ムーンライトノベルズ）／18歳以上対象</p>
+          </div>
+          <p class="credits">このゲームは一次創作小説をもとに、<strong>OpenAI Codexを使用して制作しました。</strong></p>
+        </div>
+      </div>
+
+      <div class="game-column" id="play">
+        <div class="frame-top"><span class="eyebrow">SUGAR PLANET · MINI GAME</span><span class="stars" aria-hidden="true">✦ ✧</span></div>
+        <div class="console">
+          <div class="screen-outer">
+            <main id="game">
+              <canvas width="360" height="680" aria-label="門界庁の廊下"></canvas>
+              <header><h1>ゲルハルトの護衛任務</h1><label>エリオス <meter id="boss" min="0" max="30" value="30"></meter></label> <span id="life"></span><output id="distance">ゴールまで 36 m</output></header>
+              <div id="battle-line" aria-live="polite" hidden>調子に乗るなよ…！</div>
+              <div id="hit-line" hidden>クソッ</div>
+              <div id="breakthrough" role="status" hidden>突破！</div>
+              <footer><button id="hand" aria-label="バリアボタンの位置を切り替える">持ち手</button><span>← 横にドラッグ →</span><button id="shield">バリア</button></footer>
+              <section id="panel"><h2 id="heading">門界庁の廊下</h2><p id="hint">横にドラッグで移動。種は自動発射。<br>タップか上スワイプで光弾を反射。</p><button id="start">護衛任務を始める</button></section>
+              <section id="dialogue" aria-labelledby="speaker" hidden><h2 id="speaker">エリオス</h2><p id="line"></p><button id="advance">タップで進む</button></section>
+            </main>
+          </div>
+          <div class="console-bottom"><span>GERHARD · ESCORT MISSION</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="site-bottom"><span>© SUGAR PLANET</span><a href="../../novels.html">砂糖惑星の小説一覧へ</a></div>
+  </div>
+  <script src="elios-geometry.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
