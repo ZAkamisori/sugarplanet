@@ -1,17 +1,330 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3b8d3"><meta name="description" content="白葡萄 — プロフィール、SNS、お知らせ。"><title>砂糖惑星</title><link rel="stylesheet" href="style.css"></head>
-<body id="top"><main>
-<div class="top-charm" aria-hidden="true">
-<img src="assets/charm-line.svg" alt="">
-</div>
-<h1 class="sr-only">砂糖惑星</h1>
-<div class="body-grid">
-<section class="profile" aria-labelledby="profile-title"><h2 id="profile-title"><img class="heading-number" src="assets/heading-1.svg" alt="1" width="48" height="48"><span>PROFILE<small>ABOUT ME</small></span></h2>
-<div class="profile-card"><div class="profile-label">Sugar Planet</div><div class="profile-content"><p class="name" id="name"></p><p id="bio"></p></div><img class="profile-vase decoration" src="assets/vase.png" alt=""><img class="profile-stars decoration" src="assets/stars.png" alt=""><img class="chain decoration" src="assets/gem-trim.png" alt=""></div><div class="profile-stamp" aria-hidden="true"><img src="assets/oval-frame.png" alt=""><span>Elios<br>& Valzen</span></div>
-</section>
-<section class="links" aria-labelledby="links-title"><h2 id="links-title"><img class="heading-number" src="assets/heading-2.svg" alt="2" width="48" height="48"><span>LINKS<small>FIND ME HERE</small></span></h2><div id="link-list"></div><img class="links-gems decoration" src="assets/gem-trim.png" alt=""></section>
-</div>
-<section class="news" aria-labelledby="news-title"><div class="news-heading"><h2 id="news-title"><img class="heading-number" src="assets/heading-3.svg" alt="3" width="48" height="48"><span>OTHER<small>NEWS & UPDATES</small></span></h2><img class="news-lace decoration" src="assets/vase.png" alt=""></div><ul id="news-list"></ul><img class="news-heart decoration" src="assets/heart.png" alt=""></section>
-<div class="closing-decoration" aria-hidden="true"><img src="assets/teacup-line.png" alt=""></div>
-<footer><span>砂糖惑星</span><span>Sugar Planet</span><a href="#top">↑ページの上へ</a></footer>
-</main><script src="content.js"></script><script src="script.js"></script></body></html>
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3b8d3">
+  <meta name="description" content="砂糖惑星。一次創作BL小説の作品案内、更新情報、SNSへのリンク。">
+  <title>砂糖惑星 | Sugar Planet</title>
+  <style>:root {
+  --pink: #f3b8d3;
+  --soft-pink: #f9dbe7;
+  --blue: #283bbc;
+  --ink: #252a67;
+  --cream: #fff5e9;
+  --line: #d9a4bf;
+  --mint: #e0eedb;
+  --lilac: #ebe5f8;
+  --yellow: #fff0b4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--pink) url('assets/background.svg') repeat center top / 240px 240px;
+  font-family: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #a51e76; outline-offset: 4px; }
+.site-container { width: min(1120px, 100% - 52px); margin: 0 auto; }
+.site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  min-height: 94px; padding: 12px 4px;
+}
+.brand { text-decoration: none; color: var(--ink); font: 800 15px/1.2 Georgia, serif; letter-spacing: .13em; white-space: nowrap; }
+.brand-symbol { width: 20px; height: 24px; object-fit: contain; margin-right: 5px; vertical-align: -5px; }
+.brand-sub { font: 700 11px/1.2 'Yu Gothic',sans-serif; letter-spacing: .03em; opacity: .85; margin-left: 5px; }
+.top-nav { display: flex; gap: 23px; }
+.top-nav a { font-size: 11px; font-weight: 900; letter-spacing: .09em; text-decoration: none; border-bottom: 1px solid transparent; }
+.top-nav a:hover { border-color: var(--ink); }
+.hero {
+  min-height: 480px; display: grid; grid-template-columns: 1.18fr .82fr;
+  overflow: hidden; position: relative; border: 1.5px solid #cb8aaf;
+  border-radius: 27px; background: var(--cream); box-shadow: 7px 8px 0 #b9659470;
+}
+.hero::after { content: ''; position: absolute; inset: 11px; border: 1px solid #eac3d3; border-radius: 19px; pointer-events: none; }
+.hero-copy { padding: 53px 24px 45px 62px; z-index: 1; }
+.eyebrow { color: #875a88; font: 800 11px/1.5 Georgia, serif; letter-spacing: .15em; margin: 0 0 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero h1 span { display: block; font: italic 500 23px/1.5 Georgia, serif; letter-spacing: .09em; margin-top: 4px; color: #9a6b90; }
+.hero-text { font-size: 15px; line-height: 1.9; margin: 23px 0 27px; font-weight: 600; }
+.hero-actions { display: grid; gap: 11px; max-width: 445px; }
+.primary-action {
+  min-height: 81px; padding: 14px 21px; background: var(--blue); color: #fff;
+  border-radius: 17px; text-decoration: none; display: flex; align-items: center; gap: 13px;
+  box-shadow: 4px 5px 0 #d5b2df; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.primary-action:hover { background: #4058df; transform: translateY(-3px); box-shadow: 4px 8px 0 #d5b2df; }
+.action-symbol { width: 24px; height: 28px; object-fit: contain; }
+.action-copy { flex: 1; display: grid; gap: 2px; }
+.action-copy small { font: 800 10px Georgia,serif; letter-spacing: .17em; opacity: .85; }
+.action-copy strong { font-size: 18px; letter-spacing: .015em; }
+.action-arrow { font-size: 26px; font-family: Georgia,serif; font-weight: normal; }
+.secondary-action {
+  min-height: 51px; display: flex; align-items: center; justify-content: center; gap: 13px;
+  text-decoration: none; border-radius: 15px; border: 1.5px solid var(--blue); color: var(--blue);
+  background: #fffafb; font-weight: 800; font-size: 14px; transition: background .2s, transform .2s;
+}
+.secondary-action:hover { background: var(--lilac); transform: translateY(-2px); }
+.age-note { margin: 18px 0 0; font-size: 10px; line-height: 1.65; color: #786a86; }
+.hero-art { position: relative; display: flex; align-items: center; justify-content: center; padding: 30px 38px 30px 10px; background: radial-gradient(circle at 60% 35%, #f7cddd 0, transparent 60%); }
+.art-backdrop { position: absolute; width: min(95%,350px); aspect-ratio: 1; border: 1px dashed #cc96b8; border-radius: 50%; background: #f7d9e9aa; transform: rotate(-14deg); }
+.art-book { width: 255px; height: 315px; border-radius: 6px 17px 17px 6px; border: 2px solid #384e9d; background: #e3e9d8; box-shadow: 8px 10px 0 #9b92b6, 10px 12px 0 #fffffc; transform: rotate(8deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 17px 23px; text-align: center; position: relative; }
+.art-book:before { content: ''; position: absolute; top: 6px; bottom: 6px; left: 9px; border-left: 2px solid #adb7b2; }
+.book-topline, .book-bottomline { font: bold 10px/1.4 Georgia,serif; letter-spacing: .17em; }
+.book-bottomline { font-size: 8px; }
+.book-heart { font: 64px/1 Georgia,serif; color: var(--blue); }
+.book-title { font: bold 19px/1.35 Georgia,serif; letter-spacing: .07em; }
+.ornament { position: absolute; z-index: 1; color: var(--blue); }
+.ornament-one { font-size: 69px; top: 33px; right: 31px; transform: rotate(19deg); }
+.ornament-two { font-size: 58px; bottom: 42px; left: 20px; }
+.ornament-three { font-size: 43px; color: #cc6d9c; top: 62px; left: 28px; transform: rotate(-12deg); }
+.art-sticker { position: absolute; top: 78px; left: 13px; transform: rotate(-14deg); border-radius: 50%; border: 1px solid #b97b9b; background: var(--yellow); color: var(--ink); width: 87px; height: 70px; display: grid; place-content: center; text-align: center; font: italic bold 17px/1.05 Georgia,serif; box-shadow: 3px 4px 0 #b17fa6; z-index: 2; }
+.art-sticker span { display: inline; color: #a14e8b; }
+.art-ribbon { position: absolute; bottom: 42px; right: 5px; z-index: 2; background: var(--blue); color: white; border-radius: 20px; padding: 9px 21px; font: italic 13px/1.3 Georgia,serif; transform: rotate(-8deg); }
+.content-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: 28px; align-items: start; }
+.panel { background: #fff8f0ee; border: 1.5px solid #c48dac; border-radius: 19px; box-shadow: 4px 5px 0 #bb6a9561; }
+.updates, .more-links { min-height: 332px; padding: 27px 28px 24px; }
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 11px; border-bottom: 1px dashed #d3abbf; }
+.section-kicker { color: #a15d87; font: 800 10px/1.4 Georgia,serif; letter-spacing: .17em; margin: 0 0 4px; }
+h2 { font: 900 23px/1.3 Georgia,'Yu Gothic',serif; letter-spacing: .055em; margin: 0; }
+h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
+.heading-decoration { width: 34px; height: 40px; object-fit: contain; }
+#news-list { padding: 0; list-style: none; margin: 8px 0 0; }
+#news-list li { padding: 14px 0; border-bottom: 1px solid #ead6df; font-size: 13px; line-height: 1.7; }
+#news-list li:last-child { border-bottom: none; }
+#news-list .date { display: block; font: 700 12px/1.6 Georgia,serif; color: var(--blue); margin-bottom: 5px; }
+#news-list a { text-decoration: none; font-weight: 750; overflow-wrap: anywhere; }
+#news-list a:hover { text-decoration: underline; }
+#news-list .news-loading { color: #8f7587; }
+.subtle-link { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 12px; color: var(--blue); text-decoration: none; margin-top: 10px; }
+.subtle-link:hover { text-decoration: underline; }
+.link-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; margin-top: 20px; }
+.link-row { display: flex; flex-direction: column; justify-content: center; position: relative; min-height: 86px; text-decoration: none; border-radius: 13px; border: 1px solid #c9adc9; padding: 13px 16px; background: var(--lilac); transition: background .2s, transform .2s; }
+.link-row:nth-child(2) { background: var(--mint); }
+.link-row:nth-child(3) { background: var(--soft-pink); }
+.link-row:nth-child(4) { background: var(--yellow); }
+.link-row:hover { transform: translateY(-3px); background: #f6e4ef; }
+.link-row h3 { font-size: 15px; margin: 0; line-height: 1.35; font-weight: 900; overflow-wrap: anywhere; }
+.link-row p { font-size: 13px; margin: 5px 13px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.link-arrow { position: absolute; right: 11px; top: 11px; font-size: 16px; color: var(--blue); }
+.about { margin: 24px 0 0; padding: 20px 27px 21px; }
+.about-head { display: flex; justify-content: space-between; align-items: center; }
+.about-flourish { display: flex; gap: 10px; align-items: center; } .about-flourish img { width: 26px; height: 30px; object-fit: contain; }
+.about-disclosure { margin-top: 16px; }
+.about-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; font-size: 13px; font-weight: 900; color: var(--blue); padding: 12px 15px; background: #f4e3ed; border-radius: 10px; list-style: none; }
+.about-disclosure summary::-webkit-details-marker { display: none; }
+.summary-mark { font-size: 20px; line-height: 1; }
+.about-disclosure[open] .summary-mark { transform: rotate(45deg); }
+.about-body { padding: 20px 14px 2px; }
+.about-body h3 { margin: 0 0 13px; font-size: 19px; }
+.about-body #bio { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; line-height: 2; }
+.about-body #bio a { color: var(--blue); }
+.site-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 34px 3px 42px; font: 800 11px/1.4 Georgia,serif; letter-spacing: .1em; }
+.footer-jp { font: 800 10px/1.4 'Yu Gothic',sans-serif; margin-left: 10px; letter-spacing: 0; }
+.site-footer a { color: var(--blue); font-size: 10px; text-decoration: none; }
+@media (max-width: 940px) {
+  .site-container { width: min(100% - 40px, 820px); }
+  .hero { grid-template-columns: 1.05fr .95fr; }
+  .hero-copy { padding: 42px 18px 35px 36px; }
+  .hero h1 { font-size: 49px; }
+  .hero-art { padding-right: 15px; }
+  .art-book { width: 210px; height: 282px; }
+  .book-title { font-size: 15px; }
+  .action-copy strong { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .site-container { width: min(100% - 28px, 520px); }
+  .site-header { min-height: 73px; padding: 7px 2px; }
+  .brand { font-size: 12px; letter-spacing: .08em; }
+  .brand-sub { display: none; }
+  .top-nav { gap: 13px; }
+  .top-nav a { font-size: 9px; }
+  .top-nav a:last-child { display: none; }
+  .hero { display: flex; flex-direction: column; border-radius: 21px; }
+  .hero::after { inset: 8px; border-radius: 15px; }
+  .hero-copy { padding: 37px 24px 22px; }
+  .eyebrow { font-size: 9px; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(35px,10.8vw,54px); letter-spacing: .085em; }
+  .hero h1 span { font-size: 19px; }
+  .hero-text { font-size: 13px; margin: 16px 0 19px; }
+  .primary-action { min-height: 75px; padding: 13px 15px; gap: 10px; }
+  .action-copy strong { font-size: clamp(14px,4.1vw,17px); }
+  .action-copy small { font-size: 9px; }
+  .action-symbol { font-size: 18px; }
+  .action-arrow { font-size: 22px; }
+  .secondary-action { min-height: 49px; }
+  .age-note { font-size: 10px; margin-top: 14px; }
+  .hero-art { min-height: 160px; padding: 5px 0 14px; overflow: hidden; }
+  .art-backdrop { width: 210px; }
+  .art-book { height: 140px; width: 130px; transform: rotate(9deg); padding: 8px; border-radius: 3px 10px 10px 3px; box-shadow: 4px 5px 0 #9b92b6; }
+  .book-topline, .book-title, .book-bottomline { display: none; }
+  .book-heart { font-size: 46px; }
+  .art-sticker { top: 18px; left: calc(50% - 117px); width: 62px; height: 51px; font-size: 12px; }
+  .art-ribbon { bottom: 18px; right: calc(50% - 154px); font-size: 10px; padding: 6px 10px; }
+  .ornament-one { top: 10px; right: calc(50% - 139px); font-size: 42px; }
+  .ornament-two { bottom: 12px; left: calc(50% - 118px); font-size: 36px; }
+  .ornament-three { top: 25px; left: calc(50% + 80px); font-size: 26px; }
+  .content-layout { grid-template-columns: 1fr; gap: 16px; margin-top: 21px; }
+  .updates, .more-links { min-height: 0; padding: 20px 20px 21px; }
+  h2 { font-size: 21px; }
+  h2 span { font-size: 12px; }
+  #news-list li { font-size: 12px; }
+  .link-grid { gap: 9px; margin-top: 15px; }
+  .link-row { min-height: 77px; padding: 11px 12px; }
+  .link-row h3 { font-size: 13px; }
+  .link-row p { font-size: 12px; }
+  .about { padding: 20px; margin-top: 16px; }
+  .site-footer { padding: 28px 3px 35px; }
+}
+@media (max-width: 360px) {
+  .site-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 11px 3px; }
+  .top-nav a:last-child { display: inline; }
+  .hero-copy { padding-left: 18px; padding-right: 18px; }
+  .action-copy strong { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .primary-action, .secondary-action, .link-row { transition: none; } }
+</style>
+</head>
+<body id="top">
+  <main class="site-container">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="砂糖惑星 トップへ"><img class="brand-symbol" src="assets/stars.png" alt="" aria-hidden="true"> SUGAR PLANET <span class="brand-sub">/ 砂糖惑星</span></a>
+      <nav class="top-nav" aria-label="ページ内メニュー">
+        <a href="#updates">UPDATES</a>
+        <a href="#more-links">LINKS</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO SUGAR PLANET</p>
+        <h1 id="hero-title" class="sr-only">砂糖惑星</h1>
+        <p class="hero-text">一次創作BL小説を書いています。<br>作品はこちらからお読みいただけます。</p>
+        <div class="hero-actions">
+          <a class="primary-action" id="moonlight-main" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer">
+            <img class="action-symbol" src="assets/jewel-spoon.png" alt="" aria-hidden="true">
+            <span class="action-copy"><small>MAIN READING</small><strong>ムーンライトノベルズで読む</strong></span>
+            <span class="action-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="secondary-action" id="novels-main" href="https://zakamisori.github.io/sugarplanet/novels.html">
+            サイト内の小説一覧 <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="age-note">※ ムーンライトノベルズには18歳以上対象の作品が含まれます。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="ornament ornament-one">✦</span>
+        <span class="ornament ornament-two">✧</span>
+        <span class="ornament ornament-three">♥</span>
+        <div class="art-backdrop"></div>
+        <div class="art-book">
+          <div class="book-topline">SUGAR PLANET</div>
+          <div class="book-heart">♡</div>
+          <div class="book-title">STORIES<br>＆<br>DAYDREAMS</div>
+          <div class="book-bottomline">NOVELS · ORIGINAL STORIES</div>
+        </div>
+        <div class="art-sticker">read<br>me ! <span>♡</span></div>
+        <div class="art-ribbon">My little bookshelf</div>
+      </div>
+    </section>
+
+    <div class="content-layout">
+      <section class="updates panel" id="updates" aria-labelledby="updates-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">01 / WHAT'S NEW</p><h2 id="updates-title">NEWS <span>&amp; UPDATES</span></h2></div>
+          <img class="heading-decoration" src="assets/vase.png" alt="" aria-hidden="true">
+        </div>
+        <ul id="news-list" aria-live="polite"><li class="news-loading">読み込み中…</li></ul>
+        <a class="subtle-link" href="https://zakamisori.github.io/sugarplanet/novels.html">サイト内の小説一覧を見る <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="more-links panel" id="more-links" aria-labelledby="links-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">02 / FIND ME HERE</p><h2 id="links-title">LINKS <span>&amp; MORE</span></h2></div>
+          <img class="heading-decoration" src="assets/stars.png" alt="" aria-hidden="true">
+        </div>
+        <div id="link-list" class="link-grid"><a class="link-row" href="https://x.com/sugarwakusei" target="_blank" rel="noopener noreferrer"><h3>X / SNS</h3><p>日々のこと・更新のお知らせ・お返事</p><span class="link-arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://www.alphapolis.co.jp/author/detail/816821140" target="_blank" rel="noopener noreferrer"><h3>AlphaPolis</h3><p>オリジナル小説</p><span class="link-arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer"><h3>Wavebox</h3><p>感想・ひとことなどありましたらとても嬉しいです！</p><span class="link-arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://zakamisori.github.io/sugarplanet/games/gerhard-escort/" target="_blank" rel="noopener noreferrer"><h3>GAME</h3><p>ゲルハルトの護衛任務（原作小説のゲーム）</p><span class="link-arrow" aria-hidden="true">↗</span></a></div>
+      </section>
+    </div>
+
+    <section class="about panel" id="about" aria-labelledby="about-title">
+      <div class="about-head">
+        <div><p class="section-kicker">03 / HELLO!</p><h2 id="about-title">ABOUT <span>ME</span></h2></div>
+        <div class="about-flourish" aria-hidden="true"><img src="assets/cat.png" alt="" style="width:46px;height:46px"></div>
+      </div>
+      <details class="about-disclosure">
+        <summary><span>プロフィールを読む</span><span class="summary-mark" aria-hidden="true">＋</span></summary>
+        <div class="about-body"><h3 id="name">砂糖惑星</h3><p id="bio">本と<a href="https://pedia.watcha.com/ja-JP/users/Mr95nPDB8kqZP" target="_blank" rel="noopener noreferrer">洋画</a>と洋ドラと舞台が好き。
+ 
+一次創作の小説を書いています。
+受けは大きければ大きいほど嬉しい。
+狂人なのですぐに産卵させます。
+　
+あまりにも似た傾向の男を好きになるので、もう自分で書いちゃえば？！と思って創作を始めました。　
+　
+作品や創作のお知らせなどは
+それぞれのリンク先へ。</p></div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span><img src="assets/heart.png" alt="" aria-hidden="true" style="width:17px;height:20px;object-fit:contain;vertical-align:-4px"> SUGAR PLANET <span class="footer-jp">砂糖惑星</span></span>
+      <a href="#top">PAGE TOP ↑</a>
+    </footer>
+  </main>
+  <script src="content.js"></script>
+  <script>
+    (async () => {
+      const list = document.getElementById('news-list');
+      if (!list) return;
+      const content = window.SUGAR_PLANET_CONTENT || {};
+      const titleByFile = {};
+      (content.novels || []).forEach(n => { if (n.file) titleByFile[n.file.split('/').pop()] = n.title; });
+      const fmt = iso => {
+        const d = new Date(iso);
+        const p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
+      };
+      const render = items => {
+        list.replaceChildren(...items.map(({ file, title, date }) => {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.className = 'date';
+          span.textContent = date;
+          const a = document.createElement('a');
+          a.href = `novels/${file}`;
+          a.textContent = `『${title}』を公開しました`;
+          li.append(span, a);
+          return li;
+        }));
+      };
+      try {
+        const res = await fetch('https://api.github.com/repos/ZAkamisori/sugarplanet/contents/novels');
+        if (!res.ok) throw new Error('novels fetch failed');
+        const num = name => { const m = name.match(/novel(\d*)\.html/); return m[1] === '' ? 1 : Number(m[1]); };
+        const files = (await res.json())
+          .filter(x => x.type === 'file' && /^novel\d*\.html$/.test(x.name))
+          .sort((a, b) => num(b.name) - num(a.name))
+          .slice(0, 2);
+        const items = [];
+        for (const f of files) {
+          try {
+            const cres = await fetch(`https://api.github.com/repos/ZAkamisori/sugarplanet/commits?path=${encodeURIComponent('novels/' + f.name)}&per_page=1`);
+            if (!cres.ok) continue;
+            const commits = await cres.json();
+            if (commits[0]) items.push({ file: f.name, title: titleByFile[f.name] || f.name.replace('.html', ''), date: fmt(commits[0].commit.committer.date) });
+          } catch (e) { /* skip */ }
+        }
+        if (items.length) { render(items); return; }
+        throw new Error('no items');
+      } catch (e) {
+        const fallback = (content.novels || []).filter(n => n.date && n.file).slice(-2).reverse()
+          .map(n => ({ file: n.file.split('/').pop(), title: n.title, date: fmt(n.date) }));
+        if (fallback.length) render(fallback);
+        else list.replaceChildren();
+      }
+    })();
+  </script>
+</body></html>
