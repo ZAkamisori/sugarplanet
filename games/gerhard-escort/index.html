@@ -90,8 +90,10 @@
     #game #start { margin-top: 4px; background: var(--yellow); color: #222852; border: 1px solid #ffeec6; padding: 12px 18px; min-width: 190px; font-weight: 800; border-radius: 999px; }
     #game #start:hover { background: #fff3a1; }
     #game #dialogue { bottom: 0; text-align: left; padding: 18px 20px max(18px,env(safe-area-inset-bottom)); background: #171727f5; border-top: 1px solid #e0b6ce; }
-    #game #battle-line, #game #hit-line { position: absolute; left: 50%; top: 39%; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; background: #171727f5; border: 1px solid #ad9361; border-radius: 5px; pointer-events: none; }
-    #game #hit-line { top: 32%; left: 76%; }
+    #game #dialogue[data-scene="opening"] { bottom: 31%; max-height: 27%; overflow-y: auto; padding-bottom: 10px; border-bottom: 1px solid #e0b6ce; }
+    #game #battle-feedback { min-width: 0; text-align: center; font-size: 13px; }
+    #game #battle-feedback:has(#battle-line:not([hidden]),#hit-line:not([hidden])) .move-hint { display: none; }
+    #game #battle-line, #game #hit-line { color: #ffedb6; font-weight: 700; }
     #game #breakthrough { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); z-index: 1; padding: 8px 26px; background: #171727ed; border-block: 2px solid #edc36a; color: #ffedb6; font-size: 32px; font-weight: bold; white-space: nowrap; pointer-events: none; }
     #game #distance { display: block; margin-top: 4px; }
     #game #dialogue h2 { font-size: 14px; color: #e9ba79; }
@@ -186,10 +188,16 @@
             <main id="game">
               <canvas width="360" height="680" aria-label="門界庁の廊下"></canvas>
               <header><h1>ゲルハルトの護衛任務</h1><label>エリオス <meter id="boss" min="0" max="30" value="30"></meter></label> <span id="life"></span><output id="distance">ゴールまで 36 m</output></header>
-              <div id="battle-line" aria-live="polite" hidden>調子に乗るなよ…！</div>
-              <div id="hit-line" hidden>クソッ</div>
               <div id="breakthrough" role="status" hidden>突破！</div>
-              <footer><button id="hand" aria-label="バリアボタンの位置を切り替える">持ち手</button><span>← 横にドラッグ →</span><button id="shield">バリア</button></footer>
+              <footer>
+                <button id="hand" aria-label="バリアボタンの位置を切り替える">持ち手</button>
+                <div id="battle-feedback">
+                  <span class="move-hint">← 横にドラッグ →</span>
+                  <div id="battle-line" aria-live="polite" hidden>調子に乗るなよ…！</div>
+                  <div id="hit-line" hidden>クソッ</div>
+                </div>
+                <button id="shield">バリア</button>
+              </footer>
               <section id="panel"><h2 id="heading">門界庁の廊下</h2><p id="hint">横にドラッグで移動。種は自動発射。<br>タップか上スワイプで光弾を反射。</p><button id="start">護衛任務を始める</button></section>
               <section id="dialogue" aria-labelledby="speaker" hidden><h2 id="speaker">エリオス</h2><p id="line"></p><button id="advance">タップで進む</button></section>
             </main>
@@ -201,6 +209,6 @@
     <div class="site-bottom"><span>© SUGAR PLANET</span><a href="../../novels.html">砂糖惑星の小説一覧へ</a></div>
   </div>
   <script src="elios-geometry.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=dialogue-layout"></script>
 </body>
 </html>

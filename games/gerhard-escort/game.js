@@ -79,6 +79,7 @@ const lines = {
 };
 function showDialogue(scene) {
   mode=scene;
+  $('#dialogue').dataset.scene=scene;
   keys.clear(); drag=null;
   $('header').hidden=scene!=='opening';
   $('footer').hidden=true;
