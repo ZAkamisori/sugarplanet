@@ -38,7 +38,7 @@
     .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin: 0 0 18px; }
     .wordmark { color: var(--ink); font: 700 13px/1.2 Georgia, serif; letter-spacing: .19em; text-decoration: none; }
     .wordmark span { display: inline-block; margin-right: 7px; color: var(--blue); font-size: 19px; vertical-align: -1px; }
-    .back-link { font-size: 12px; font-weight: 800; text-decoration: none; padding: 6px 10px; border-bottom: 1px solid var(--ink); }
+    .back-link { display: inline-block; color: var(--ink); font-size: 12px; font-weight: 800; text-decoration: none; background: var(--yellow); border: 1px solid var(--ink); border-radius: 50px; padding: 9px 19px; box-shadow: 3px 4px 0 var(--blue); }
     .back-link:hover { color: var(--blue); }
     .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 414px); align-items: start; gap: clamp(28px, 4vw, 62px); }
     .intro-card { position: relative; z-index: 0; margin-top: 40px; padding: clamp(30px, 3.5vw, 48px); border: 1px solid var(--outline); border-radius: 12px 56px 12px 12px; background: var(--cream); box-shadow: 8px 9px 0 #bb759763; }
@@ -149,7 +149,7 @@
   <div class="shell">
     <nav class="site-nav" aria-label="サイト内ナビゲーション">
       <a class="wordmark" href="../../"><span aria-hidden="true">✦</span>SUGAR PLANET</a>
-      <a class="back-link" href="../../">← ホームへ戻る</a>
+      <a class="back-link" href="../../">← 砂糖惑星へ戻る</a>
     </nav>
 
     <div class="game-layout">
