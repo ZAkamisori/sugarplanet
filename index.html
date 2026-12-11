@@ -88,6 +88,23 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #a51e76; outline-off
 .art-sticker { position: absolute; top: 78px; left: 13px; transform: rotate(-14deg); border-radius: 50%; border: 1px solid #b97b9b; background: var(--yellow); color: var(--ink); width: 87px; height: 70px; display: grid; place-content: center; text-align: center; font: italic bold 17px/1.05 Georgia,serif; box-shadow: 3px 4px 0 #b17fa6; z-index: 2; }
 .art-sticker span { display: inline; color: #a14e8b; }
 .art-ribbon { position: absolute; bottom: 42px; right: 5px; z-index: 2; background: var(--blue); color: white; border-radius: 20px; padding: 9px 21px; font: italic 13px/1.3 Georgia,serif; transform: rotate(-8deg); }
+
+.room-window { width: min(452px, 100%); transform: rotate(3deg); background: #fff8ee; border: 2px solid #384e9d; border-radius: 18px; box-shadow: 8px 10px 0 #9b92b6; overflow: hidden; position: relative; z-index: 1; }
+.room-titlebar { display: flex; align-items: center; gap: 8px; background: linear-gradient(#f9d3e4, #f4bcd6); padding: 9px 14px; border-bottom: 2px solid #384e9d; }
+.room-key { display: inline-flex; color: #a4577d; }
+.room-title { flex: 1; font: italic bold 16px Georgia,serif; color: var(--ink); letter-spacing: .03em; white-space: nowrap; }
+.win-btns { display: inline-flex; gap: 4px; }
+.win-btns span { display: inline-grid; place-content: center; width: 22px; height: 22px; background: #fff8ee; border: 1.5px solid #384e9d; border-radius: 6px; font-size: 11px; line-height: 1; color: var(--ink); }
+.room-screen { margin: 12px 14px 0; padding: 5px; border: 2px solid #7a5c2e; border-radius: 10px; background: #2a2140; box-shadow: inset 0 0 0 2px #c9a45c; }
+.room-screen video { display: block; width: 100%; aspect-ratio: 1280 / 572; object-fit: cover; border-radius: 6px; background: #2a2140; }
+.room-bar { margin: 12px 14px 14px; background: #fdf3e3; border: 1.5px solid #d8c3a5; border-radius: 12px; padding: 10px 14px; }
+.room-scene { font: 700 13px/1.4 Georgia,'Yu Gothic',serif; letter-spacing: .14em; color: var(--ink); }
+.room-controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.room-progress { flex: 1; height: 6px; background: #e5d9c8; border-radius: 3px; position: relative; }
+.room-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #f28bb4; border-radius: 3px; }
+.room-progress-fill::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: #f28bb4; }
+.room-pause { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid #384e9d; background: #fff; color: var(--ink); font-size: 11px; cursor: pointer; display: grid; place-content: center; padding: 0; }
+.room-volume { display: inline-flex; color: var(--ink); }
 .content-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: 28px; align-items: start; }
 .panel { background: #fff8f0ee; border: 1.5px solid #c48dac; border-radius: 19px; box-shadow: 4px 5px 0 #bb6a9561; }
 .updates, .more-links { padding: 27px 28px 24px; }
@@ -161,16 +178,18 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
   .action-arrow { font-size: 22px; }
   .secondary-action { min-height: 49px; }
   .age-note { font-size: 10px; margin-top: 14px; }
-  .hero-art { min-height: 160px; padding: 5px 0 14px; overflow: hidden; }
+  .hero-art { padding: 16px 10px 22px; }
+  .room-window { transform: rotate(1.5deg); box-shadow: 5px 6px 0 #9b92b6; }
+  .room-title { font-size: 14px; }
   .art-backdrop { width: 210px; }
   .art-book { height: 140px; width: 130px; transform: rotate(9deg); padding: 8px; border-radius: 3px 10px 10px 3px; box-shadow: 4px 5px 0 #9b92b6; }
   .book-topline, .book-title, .book-bottomline { display: none; }
   .book-heart { font-size: 46px; }
-  .art-sticker { top: 18px; left: calc(50% - 117px); width: 62px; height: 51px; font-size: 12px; }
-  .art-ribbon { bottom: 18px; right: calc(50% - 154px); font-size: 10px; padding: 6px 10px; }
-  .ornament-one { top: 10px; right: calc(50% - 139px); font-size: 42px; }
-  .ornament-two { bottom: 12px; left: calc(50% - 118px); font-size: 36px; }
-  .ornament-three { top: 25px; left: calc(50% + 80px); font-size: 26px; }
+  .art-sticker { top: 2px; left: 2px; width: 62px; height: 51px; font-size: 12px; }
+  .art-ribbon { bottom: 2px; right: 2px; font-size: 10px; padding: 6px 10px; }
+  .ornament-one { top: 0; right: 6px; font-size: 42px; }
+  .ornament-two { bottom: 4px; left: 6px; font-size: 36px; }
+  .ornament-three { top: 8px; right: 64px; font-size: 26px; }
   .content-layout { grid-template-columns: 1fr; gap: 16px; margin-top: 21px; }
   .updates, .more-links { min-height: 0; padding: 20px 20px 21px; }
   h2 { font-size: 21px; }
@@ -206,34 +225,46 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">WELCOME</p>
+        <p class="eyebrow">WELCOME TO SUGAR PLANET</p>
         <h1 id="hero-title" class="sr-only">砂糖惑星</h1>
-        <p class="hero-text">一次創作BL小説</p>
+        <p class="hero-text">一次創作BL小説を書いています。<br>作品はこちらからお読みいただけます。</p>
         <div class="hero-actions">
           <a class="primary-action" id="moonlight-main" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer">
             <span class="action-copy"><small>MAIN READING</small><strong>ムーンライトノベルズで読む</strong></span>
             <span class="action-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="secondary-action" id="wavebox-main" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer">
-            <span class="wavebox-copy"><small>♡ひとこと等ありましたらとっても嬉しいです！♡</small><strong>Waveboxへ</strong></span>
+            <span class="wavebox-copy"><small>ひとことありましたらとっても嬉しいです！</small><strong>Waveboxへ</strong></span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </a>
         </div>
         <p class="age-note">※ ムーンライトノベルズには18歳以上対象の作品が含まれます。</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="ornament ornament-one">✦</span>
-        <span class="ornament ornament-two">✧</span>
-        <span class="ornament ornament-three">♥</span>
-        <div class="art-backdrop"></div>
-        <div class="art-book">
-          <div class="book-topline">SUGAR PLANET</div>
-          <div class="book-heart">♡</div>
-          <div class="book-title">STORIES<br>＆<br>DAYDREAMS</div>
-          <div class="book-bottomline">NOVELS · ORIGINAL STORIES</div>
+      <div class="hero-art">
+        <span class="ornament ornament-one" aria-hidden="true">✦</span>
+        <span class="ornament ornament-two" aria-hidden="true">✧</span>
+        <span class="ornament ornament-three" aria-hidden="true">♥</span>
+        <div class="art-backdrop" aria-hidden="true"></div>
+        <div class="room-window">
+          <div class="room-titlebar">
+            <span class="room-key" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16.5 16.5l3-3M13.8 13.8l2.4-2.4"/></svg></span>
+            <span class="room-title">Elios &amp; Valzen's Room</span>
+            <span class="win-btns" aria-hidden="true"><span>−</span><span>□</span><span>×</span></span>
+          </div>
+          <div class="room-screen">
+            <video id="room-video" autoplay muted loop playsinline preload="auto" aria-label="エリオスとヴァルゼンの部屋の動画"></video>
+          </div>
+          <div class="room-bar">
+            <div class="room-scene" id="room-scene">TODAY'S ROOM ♡</div>
+            <div class="room-controls">
+              <div class="room-progress" aria-hidden="true"><div class="room-progress-fill" id="room-progress-fill"></div></div>
+              <button class="room-pause" id="room-pause" type="button" aria-label="動画を一時停止">❚❚</button>
+              <span class="room-volume" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+          </div>
         </div>
-        <div class="art-sticker">read<br>me ! <span>♡</span></div>
-        <div class="art-ribbon">My little bookshelf</div>
+        <div class="art-sticker" aria-hidden="true">read<br>me ! <span>♡</span></div>
+        <div class="art-ribbon" aria-hidden="true">My little bookshelf</div>
       </div>
     </section>
 
@@ -258,11 +289,11 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
 
     <section class="about panel" id="about" aria-labelledby="about-title">
       <div class="about-head">
-        <div><p class="section-kicker">03 / PROFILE</p><h2 id="about-title">ABOUT <span>ME</span></h2></div>
+        <div><p class="section-kicker">03 / HELLO!</p><h2 id="about-title">ABOUT <span>ME</span></h2></div>
         <div class="about-flourish" aria-hidden="true"><img src="assets/cat.png" alt="" style="width:46px;height:46px"></div>
       </div>
       <details class="about-disclosure">
-        <summary><span>プロフィールを開く</span><span class="summary-mark" aria-hidden="true">＋</span></summary>
+        <summary><span>プロフィールを読む</span><span class="summary-mark" aria-hidden="true">＋</span></summary>
         <div class="about-body"><h3 id="name">砂糖惑星</h3><p id="bio">本と<a href="https://pedia.watcha.com/ja-JP/users/Mr95nPDB8kqZP" target="_blank" rel="noopener noreferrer">洋画</a>と洋ドラと舞台が好き。
  
 一次創作の小説を書いています。
@@ -351,4 +382,32 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
       }
     })();
   </script>
+
+<script>
+(function () {
+  var scenes = [
+    { src: 'assets/room-tea.mp4', poster: 'assets/room-tea-poster.jpg', title: '午後のティールーム ♡' },
+    { src: 'assets/room-castle.mp4', poster: 'assets/room-castle-poster.jpg', title: '城の回廊 ♡' },
+    { src: 'assets/room-ball.mp4', poster: 'assets/room-ball-poster.jpg', title: '真夜中の舞踏会 ♡' },
+    { src: 'assets/room-study.mp4', poster: 'assets/room-study-poster.jpg', title: '夜の書斎 ♡' }
+  ];
+  var jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  var day = Math.floor(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()) / 86400000);
+  var scene = scenes[((day % scenes.length) + scenes.length) % scenes.length];
+  var video = document.getElementById('room-video');
+  var label = document.getElementById('room-scene');
+  var fill = document.getElementById('room-progress-fill');
+  var pauseBtn = document.getElementById('room-pause');
+  label.textContent = scene.title;
+  video.poster = scene.poster;
+  video.src = scene.src;
+  video.addEventListener('timeupdate', function () {
+    if (video.duration) fill.style.width = (video.currentTime / video.duration * 100) + '%';
+  });
+  pauseBtn.addEventListener('click', function () {
+    if (video.paused) { video.play(); pauseBtn.textContent = '❚❚'; pauseBtn.setAttribute('aria-label', '動画を一時停止'); }
+    else { video.pause(); pauseBtn.textContent = '▶'; pauseBtn.setAttribute('aria-label', '動画を再生'); }
+  });
+})();
+</script>
 </body></html>
