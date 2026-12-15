@@ -5,54 +5,50 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.75 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:5px}h1,h2,p{margin:0}.wrap{width:min(var(--width),calc(100% - var(--gutter)*2));margin:auto}.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.hero{background:var(--lilac);color:var(--red)}.header{height:76px;border-bottom:1px solid var(--red);display:flex;justify-content:space-between;align-items:center;position:relative}.brand{font:800 14px/1 Arial,sans-serif;letter-spacing:.12em}.brand small{font-size:10px;margin-left:10px;color:var(--ink)}.menu-button{border:0;background:transparent;font:700 13px Arial,sans-serif;letter-spacing:.13em;display:flex;align-items:center;gap:12px;min-height:44px}.menu-button span{font-size:21px}.menu-panel{position:absolute;right:0;top:65px;background:var(--paper);border:1px solid var(--red);z-index:20;padding:12px;width:210px;box-shadow:5px 5px 0 #a6243b25;color:var(--ink)}.menu-panel[hidden]{display:none}.menu-panel a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.menu-panel a:last-child{border:0}.menu-panel a:hover{background:var(--lilac)}
 .hero-inner{padding:clamp(30px,5vw,62px) 0 clamp(30px,4vw,54px)}.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.breadcrumb{font-size:12px;font-weight:700}.breadcrumb a{text-decoration:underline;text-underline-offset:4px}.wordmark{font:950 clamp(64px,15vw,198px)/.88 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.075em;margin:23px 0 28px;white-space:nowrap;animation:enter .85s cubic-bezier(.16,1,.3,1) both}.hero-bottom{border-top:1px solid var(--red);padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--ink)}.hero-bottom h2{font-size:clamp(16px,2vw,23px);letter-spacing:.035em}.hero-bottom a{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}.hero-bottom a span{font-size:20px;margin-left:8px}.ticker{background:var(--red);color:var(--paper);overflow:hidden;padding:9px 0}.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite;font:bold italic 22px/1.3 Georgia,serif;white-space:nowrap}.ticker-track span{padding-right:35px}.ticker:hover .ticker-track{animation-play-state:paused}
 .catalog{padding:clamp(48px,7vw,95px) 0 clamp(62px,8vw,112px)}.catalog-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:30px}.section-heading{font:italic bold clamp(37px,5.5vw,72px)/1 Georgia,serif;letter-spacing:-.045em;color:var(--red);margin-top:14px}.count{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.15em;white-space:nowrap;padding-bottom:4px}.status{font-size:12px;margin:0 0 12px}.chapter-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--red)}.chapter-list li{border-bottom:1px solid var(--line)}.chapter-list li:last-child{border-bottom-color:var(--red)}.chapter-link{display:grid;grid-template-columns:110px minmax(0,1fr) 42px;gap:24px;align-items:center;padding:26px 6px;min-height:112px;transition:background .2s,padding .2s}.chapter-link:hover,.chapter-link:focus-visible{background:#F2E6EE;padding-left:16px}.number{display:flex;flex-direction:column;gap:3px;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.16em;color:var(--red)}.number b{font:800 40px/.98 Arial,sans-serif;letter-spacing:-.065em}.chapter-title{font:700 clamp(17px,2.05vw,25px)/1.65 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;overflow-wrap:anywhere;line-break:strict}.arrow{font:400 30px/1 Georgia,serif;color:var(--red);text-align:right;transition:transform .2s}.chapter-link:hover .arrow{transform:translateX(4px)}.back-row{margin:32px 0 0}.back-link{font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--red)}.back-link:hover{color:var(--red)}
-.footer{background:var(--red);color:var(--paper);padding:46px 0 60px}.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.footer-title{font:italic bold clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em}.footer small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em}.footer a{font:700 11px Arial;letter-spacing:.12em;white-space:nowrap}.fixed-nav{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;gap:6px;background:var(--paper);border:1px solid var(--red);padding:6px;box-shadow:3px 4px 0 #57314830}.fixed-nav a{font-weight:800;font-size:13px;padding:10px 15px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red);min-height:46px;transition:background .2s}.fixed-nav .read{background:var(--red);color:var(--paper)}.fixed-nav .love{background:var(--paper);color:var(--ink)}.fixed-nav .read:hover{background:#8E1F33}.fixed-nav .love:hover{background:#F3E7EF}.fixed-nav svg{width:19px;height:19px}
+.footer{background:var(--red);color:var(--paper);padding:46px 0 105px}.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.footer-title{font:italic bold clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em}.footer small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em}.footer a{font:700 11px Arial;letter-spacing:.12em;white-space:nowrap}.fixed-nav{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;gap:6px;background:var(--paper);border:1px solid var(--red);padding:6px;box-shadow:3px 4px 0 #57314830}.fixed-nav a{font-weight:800;font-size:13px;padding:10px 15px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red);min-height:46px;transition:background .2s}.fixed-nav .read{background:var(--red);color:var(--paper)}.fixed-nav .love{background:var(--paper);color:var(--ink)}.fixed-nav .read:hover{background:#8E1F33}.fixed-nav .love:hover{background:#F3E7EF}.fixed-nav svg{width:19px;height:19px}
 @keyframes enter{from{opacity:0;transform:translateX(-9%)}to{opacity:1;transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
-@media(max-width:760px){:root{--gutter:22px}.header{height:60px}.brand small{display:none}.hero-meta .eyebrow{font-size:9px}.breadcrumb{font-size:10px}.wordmark{font-size:clamp(48px,17.6vw,128px);margin:22px 0;letter-spacing:-.075em}.hero-inner{padding:24px 0 26px}.hero-bottom{padding-top:13px;align-items:flex-start}.hero-bottom h2{font-size:15px}.hero-bottom a{font-size:9px}.hero-bottom a span{font-size:16px;margin-left:3px}.ticker-track{font-size:19px}.catalog-head{margin-bottom:24px}.section-heading{font-size:43px}.chapter-link{grid-template-columns:48px minmax(0,1fr) 22px;gap:12px;min-height:100px;padding:20px 1px}.chapter-link:hover,.chapter-link:focus-visible{padding-left:4px}.number{font-size:8px;letter-spacing:.08em}.number b{font-size:28px}.chapter-title{font-size:16px;line-height:1.65}.arrow{font-size:24px}.fixed-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:12px;padding:6px}.fixed-nav a{flex:1;flex-direction:column;gap:4px;padding:7px;border-radius:7px;font-size:12px}.fixed-nav a:first-child{flex:1.1}.footer{padding:36px 0 calc(40px + env(safe-area-inset-bottom))}.footer-row{align-items:center}.footer-title{font-size:30px}}
+@media(max-width:760px){:root{--gutter:22px}.header{height:60px}.brand small{display:none}.hero-meta .eyebrow{font-size:9px}.breadcrumb{font-size:10px}.wordmark{font-size:clamp(48px,17.6vw,128px);margin:22px 0;letter-spacing:-.075em}.hero-inner{padding:24px 0 26px}.hero-bottom{padding-top:13px;align-items:flex-start}.hero-bottom h2{font-size:15px}.hero-bottom a{font-size:9px}.hero-bottom a span{font-size:16px;margin-left:3px}.ticker-track{font-size:19px}.catalog-head{margin-bottom:24px}.section-heading{font-size:43px}.chapter-link{grid-template-columns:48px minmax(0,1fr) 22px;gap:12px;min-height:100px;padding:20px 1px}.chapter-link:hover,.chapter-link:focus-visible{padding-left:4px}.number{font-size:8px;letter-spacing:.08em}.number b{font-size:28px}.chapter-title{font-size:16px;line-height:1.65}.arrow{font-size:24px}.fixed-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:12px;padding:6px}.fixed-nav a{flex:1;flex-direction:column;gap:4px;padding:7px;border-radius:7px;font-size:12px}.fixed-nav a:first-child{flex:1.1}.footer{padding:36px 0 calc(115px + env(safe-area-inset-bottom))}.footer-row{align-items:center}.footer-title{font-size:30px}}
 @media(max-width:365px){:root{--gutter:16px}.chapter-link{gap:8px;grid-template-columns:42px minmax(0,1fr) 18px}.hero-bottom h2{font-size:14px}.wordmark{font-size:18vw}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* PC表示のフォントサイズ調整（スマホ表示は変更なし） */
-@media(min-width:761px){
-body{font-size:14px}
-.wordmark{font-size:clamp(64px,11.5vw,158px)}
-.section-heading{font-size:clamp(34px,4.4vw,58px)}
-.footer-title{font-size:clamp(28px,3.8vw,46px)}
-.page-title{font-size:clamp(48px,6.5vw,84px)}
-.article h1{font-size:clamp(26px,3.6vw,40px)}
-.chapter-title{font-size:clamp(16px,1.8vw,22px)}
-.game-title{font-size:clamp(24px,2.8vw,36px)}
-.room-copy-heading{font-size:clamp(42px,4.4vw,60px)}
-.hero-caption{font-size:14px}
-.cta strong{font-size:26px}
-}
-
-/* Desktop sizing only; original mobile styles and content preserved. */
+/* Compact layout — typography and spacing only. */
 @media(min-width:761px){
 :root{--width:1080px}
 body{font-size:14px}
 .header{height:66px}
-.wordmark{font-size:clamp(66px,9.3vw,132px);line-height:.86;letter-spacing:-.075em;margin:24px 0 25px}
-.hero-inner{padding:34px 0 26px}
-.section-heading{font-size:clamp(34px,4vw,54px);letter-spacing:-.045em;margin:14px 0 20px}
-.footer-title{font-size:clamp(28px,3.1vw,42px)}
-.ticker{padding:8px 0}.ticker-track{font-size:19px}
-.page-title{font-size:clamp(44px,6vw,76px)}
-.article h1{font-size:clamp(24px,3.2vw,36px)}
-.chapter-title{font-size:clamp(15px,1.7vw,20px)}
-.chapter-link{min-height:96px;padding:22px 6px}
-.game-title{font-size:clamp(22px,2.6vw,32px)}
-.catalog{padding:clamp(42px,6vw,80px) 0 clamp(54px,7vw,96px)}
-.article{padding:clamp(40px,5vw,72px) 0 70px}
+.menu-panel{top:56px}
+.hero-inner{padding:25px 0 20px}
+.wordmark{font-size:clamp(64px,8vw,108px);line-height:.9;margin:16px 0 18px}
+.hero-bottom{padding-top:11px}.hero-bottom h2{font-size:17px}
+.ticker{padding:6px 0}.ticker-track{font-size:18px}
+.catalog{padding:30px 0 42px}
+.catalog-head{margin-bottom:16px}
+.section-heading{font-size:clamp(32px,3.8vw,45px);margin:7px 0 0}
+.chapter-link{grid-template-columns:78px minmax(0,1fr) 28px;gap:18px;min-height:63px;padding:11px 6px}
+.number{font-size:9px;gap:2px}.number b{font-size:25px}
+.chapter-title{font-size:clamp(15px,1.4vw,18px);line-height:1.55}.arrow{font-size:22px}
+.back-row{margin-top:15px}.back-link{padding:8px 0;min-height:44px}
+.footer{padding:28px 0 85px}.footer-title{font-size:clamp(26px,3vw,38px)}.footer small{margin-top:7px}
+.fixed-nav{bottom:14px;right:14px;padding:5px}.fixed-nav a{min-height:44px;padding:8px 12px}
 }
-
-/* 各話リストをコンパクトに（PC表示のみ） */
-@media(min-width:761px){
-.chapter-link{min-height:0;padding:14px 6px;gap:18px}
-.number b{font-size:27px}
-.chapter-title{font-size:clamp(15px,1.6vw,19px);line-height:1.5}
-.arrow{font-size:22px}
-.catalog-head{margin-bottom:20px}
+@media(max-width:760px){
+:root{--gutter:18px}
+.header{height:50px}.menu-panel{top:46px}
+.hero-inner{padding:13px 0 14px}
+.wordmark{font-size:clamp(39px,15.6vw,103px);line-height:.88;margin:12px 0 14px}
+.hero-bottom{padding-top:8px;align-items:center;gap:7px}.hero-bottom h2{font-size:14px}.hero-bottom a{min-height:32px;display:flex;align-items:center}
+.ticker{padding:6px 0}.ticker-track{font-size:16px}
+.catalog{padding:24px 0 30px}.catalog-head{margin-bottom:13px;gap:8px}
+.section-heading{font-size:clamp(29px,8.2vw,46px);margin:5px 0 0}.count{font-size:10px;letter-spacing:.08em}
+.chapter-link{grid-template-columns:40px minmax(0,1fr) 18px;gap:9px;min-height:62px;padding:11px 1px}
+.number{font-size:8px;gap:2px}.number b{font-size:23px}.chapter-title{font-size:15px;line-height:1.55}.arrow{font-size:20px}
+.back-row{margin-top:12px}.back-link{font-size:12px;padding:8px 0;min-height:44px}
+.footer{padding:24px 0 calc(82px + env(safe-area-inset-bottom))}.footer-title{font-size:25px}.footer small{margin-top:7px;font-size:10px}
+.fixed-nav{left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));padding:5px;gap:5px}
+.fixed-nav a{min-height:44px;flex-direction:row;gap:6px;padding:7px 4px;font-size:12px}.fixed-nav svg{width:16px;height:16px;flex:none}
 }
+@media(max-width:365px){:root{--gutter:14px}.wordmark{font-size:15.6vw}.chapter-link{grid-template-columns:37px minmax(0,1fr) 17px;gap:7px}.footer-title{font-size:23px}.hero-meta{gap:5px}.hero-meta .eyebrow{font-size:8px;letter-spacing:.10em}}
 </style></head><body id="top">
+
 <header class="hero"><div class="wrap"><div class="header"><a class="brand" href="./">SUGAR PLANET <small>砂糖惑星</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" id="menu-button">MENU <span aria-hidden="true">☰</span></button><nav class="menu-panel" id="menu-panel" hidden aria-label="サイト内メニュー"><a href="./">TOP</a><a href="./#room">TODAY'S ROOM</a><a href="./#game">MINI GAME</a><a href="./#more-links">LINKS</a><a href="./#about">ABOUT</a><a href="./#updates">NEWS</a></nav></div><div class="hero-inner"><div class="hero-meta"><span class="eyebrow">SUGAR PLANET / ORIGINAL BL FICTION</span><span class="breadcrumb"><a href="./">TOP</a> / NOVELS</span></div><h1 class="wordmark">NOVELS.</h1><div class="hero-bottom"><h2>連載小説・各話一覧</h2><a href="#chapter-index" data-local>VIEW INDEX <span aria-hidden="true">↓</span></a></div></div></div></header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span><span>✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span></div></div>
 <main class="catalog wrap" id="chapter-index"><div class="catalog-head"><div><p class="eyebrow">01 / Site novels</p><h2 class="section-heading">Story index.</h2></div><span class="count" id="chapter-count">03 ENTRIES</span></div><p class="status" id="status" role="status" hidden></p><ol class="chapter-list" id="chapter-list" aria-label="小説の各話"><li><a class="chapter-link" href="novels/novel.html"><span class="number">CHAPTER<b>01</b></span><span class="chapter-title">路地裏で拾った犬が、大企業のCEOでした①</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="chapter-link" href="novels/novel2.html"><span class="number">CHAPTER<b>02</b></span><span class="chapter-title">人外に拾われた軍人の異界暮らし⓵</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="chapter-link" href="novels/novel3.html"><span class="number">CHAPTER<b>03</b></span><span class="chapter-title">人外に拾われた軍人の異界暮らし⓶</span><span class="arrow" aria-hidden="true">→</span></a></li></ol><p class="back-row"><a class="back-link" href="./">← 砂糖惑星へ戻る</a></p></main>
