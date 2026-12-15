@@ -1,492 +1,70 @@
-<!DOCTYPE html><html lang="ja"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2d3e2">
-  <meta name="description" content="砂糖惑星。一次創作BL小説の作品案内、更新情報、SNSへのリンク。">
-  <title>砂糖惑星 | Sugar Planet</title>
-  <style>:root {
-  --pink: #f2d3e2;
-  --soft-pink: #f7e3ee;
-  --blue: #ce4e81;
-  --ink: #623b64;
-  --cream: #fff7f1;
-  --line: #dda9c6;
-  --mint: #dff4f9;
-  --lilac: #efe6f2;
-  --yellow: #ffe9a8;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--pink) url('assets/background.svg') repeat center top / 240px 240px;
-  font-family: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
-  line-height: 1.7;
-}
-a { color: inherit; }
-a:focus-visible, summary:focus-visible { outline: 3px solid #ce4e81; outline-offset: 4px; }
-.site-container { width: min(1120px, 100% - 52px); margin: 0 auto; }
-.site-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  min-height: 94px; padding: 12px 4px; position: relative;
-}
-    .top-charm { display: block; width: min(520px, 86%); height: auto; margin: 6px auto 4px; }
-    .top-banner { display: block; width: 100%; height: auto; margin-top: 14px; }
-.brand { text-decoration: none; color: var(--ink); font: 800 15px/1.2 Georgia, serif; letter-spacing: .13em; white-space: nowrap; }
-.brand-symbol { width: 20px; height: 24px; object-fit: contain; margin-right: 5px; vertical-align: -5px; }
-.brand-sub { font: 700 11px/1.2 'Yu Gothic',sans-serif; letter-spacing: .03em; opacity: .85; margin-left: 5px; }
-.menu-wrap { position: relative; }
-.menu-button {
-  display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
-  font: 800 12px/1 Georgia, serif; letter-spacing: .18em; color: var(--ink);
-  background: #fff7f1; border: 1.5px solid #e6c794; border-radius: 999px;
-  padding: 10px 17px; box-shadow: 3px 3px 0 #e3b7cd;
-  transition: transform .15s, box-shadow .15s;
-}
-.menu-button:hover { transform: translateY(-2px); box-shadow: 3px 5px 0 #e3b7cd; }
-.menu-button svg { width: 16px; height: 12px; color: #ce4e81; }
-.menu-panel {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60;
-  min-width: 196px; padding: 8px; background: #fff7f1;
-  border: 1.5px solid #e6c794; border-radius: 16px;
-  box-shadow: 0 8px 22px rgba(98,59,100,.22);
-}
-.menu-panel[hidden] { display: none; }
-.menu-panel a {
-  display: flex; align-items: baseline; gap: 10px; padding: 11px 14px;
-  border-radius: 10px; text-decoration: none; color: var(--ink);
-  font: 800 12px/1.4 Georgia, serif; letter-spacing: .14em;
-}
-.menu-panel a:hover { background: #f7e3ee; }
-.menu-panel a span { color: #ce4e81; font-size: 10px; letter-spacing: .08em; }
-.hero {
-  min-height: 480px; display: grid; grid-template-columns: 1.18fr .82fr;
-  overflow: hidden; position: relative; border: 1.5px solid #c98fb4;
-  border-radius: 27px; background: var(--cream); box-shadow: 7px 8px 0 #a376a770;
-}
-.hero::after { content: ''; position: absolute; inset: 11px; border: 1px solid #eac3d3; border-radius: 19px; pointer-events: none; }
-.hero-copy { padding: 53px 24px 45px 62px; z-index: 1; }
-.eyebrow { color: #9470a4; font: 800 11px/1.5 Georgia, serif; letter-spacing: .15em; margin: 0 0 14px; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero h1 span { display: block; font: italic 500 23px/1.5 Georgia, serif; letter-spacing: .09em; margin-top: 4px; color: #a376a7; }
-.hero-text { font-size: 15px; line-height: 1.9; margin: 23px 0 27px; font-weight: 600; }
-.hero-sub { font-size: 12.5px; font-weight: 400; }
-.hero-actions { display: grid; gap: 11px; max-width: 445px; }
-.primary-action {
-  min-height: 81px; padding: 14px 21px; background: var(--blue); color: #fff;
-  border-radius: 17px; text-decoration: none; display: flex; align-items: center; gap: 13px;
-  box-shadow: 4px 5px 0 #e3b7cd; transition: transform .2s, box-shadow .2s, background .2s;
-}
-.primary-action:hover { background: #b83e6f; transform: translateY(-3px); box-shadow: 4px 8px 0 #e3b7cd; }
-.action-symbol { width: 24px; height: 28px; object-fit: contain; }
-.action-copy { flex: 1; display: grid; gap: 2px; }
-.action-copy small { font: 800 10px Georgia,serif; letter-spacing: .17em; opacity: .85; }
-.action-copy strong { font-size: 18px; letter-spacing: .015em; }
-.action-arrow { font-size: 26px; font-family: Georgia,serif; font-weight: normal; }
-.secondary-action {
-  min-height: 51px; display: flex; align-items: center; justify-content: center; gap: 13px;
-  text-decoration: none; border-radius: 15px; border: 1.5px solid #a376a7; color: #7d5a8f;
-  background: #fff7f1; font-weight: 800; font-size: 14px; transition: background .2s, transform .2s;
-}
-.secondary-action:hover { background: var(--lilac); transform: translateY(-2px); }
-    .secondary-action { justify-content: space-between; padding: 9px 18px; min-height: 58px; }
-    .wavebox-copy { display: flex; flex-direction: column; gap: 1px; line-height: 1.35; text-align: left; }
-    .wavebox-copy small { font: 700 10px/1.5 'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif; letter-spacing: .02em; color: #000; }
-    .wavebox-copy strong { font-size: 15px; line-height: 1.35; }
-.age-note { margin: 18px 0 0; font-size: 10px; line-height: 1.65; color: #8a6d8f; }
-.hero-art { position: relative; display: flex; align-items: center; justify-content: center; padding: 30px 38px 30px 10px; background: radial-gradient(circle at 60% 35%, #f7cddd 0, transparent 60%); }
-.art-backdrop { position: absolute; width: min(95%,350px); aspect-ratio: 1; border: 1px dashed #c98fb4; border-radius: 50%; background: #f7d9e9aa; transform: rotate(-14deg); }
-.art-book { width: 255px; height: 315px; border-radius: 6px 17px 17px 6px; border: 2px solid #623b64; background: #e6f4f8; box-shadow: 8px 10px 0 #b49cc0, 10px 12px 0 #fffffc; transform: rotate(8deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 22px 17px 23px; text-align: center; position: relative; }
-.art-book:before { content: ''; position: absolute; top: 6px; bottom: 6px; left: 9px; border-left: 2px solid #adb7b2; }
-.book-topline, .book-bottomline { font: bold 10px/1.4 Georgia,serif; letter-spacing: .17em; }
-.book-bottomline { font-size: 8px; }
-.book-heart { font: 64px/1 Georgia,serif; color: var(--blue); }
-.book-title { font: bold 19px/1.35 Georgia,serif; letter-spacing: .07em; }
-.ornament { position: absolute; z-index: 1; color: var(--blue); }
-.ornament-one { font-size: 69px; top: 33px; right: 31px; transform: rotate(19deg); }
-.ornament-two { font-size: 58px; bottom: 42px; left: 20px; }
-.ornament-three { font-size: 43px; color: #c774a2; top: 62px; left: 28px; transform: rotate(-12deg); }
-.art-sticker { position: absolute; top: 78px; left: 13px; transform: rotate(-14deg); border-radius: 50%; border: 1px solid #9470a4; background: var(--yellow); color: var(--ink); width: 87px; height: 70px; display: grid; place-content: center; text-align: center; font: italic bold 17px/1.05 Georgia,serif; box-shadow: 3px 4px 0 #b49cc0; z-index: 2; }
-.art-sticker span { display: inline; color: #9470a4; }
-.art-ribbon { position: absolute; bottom: 42px; right: 5px; z-index: 2; background: var(--blue); color: white; border-radius: 20px; padding: 9px 21px; font: italic 13px/1.3 Georgia,serif; transform: rotate(-8deg); }
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#E7D8EA"><title>砂糖惑星 | Sugar Planet</title><meta name="description" content="砂糖惑星。一次創作BL小説の作品案内、更新情報、SNSへのリンク。">
+<style>
+:root{--lilac:#E7D8EA;--red:#A6243B;--ink:#573148;--paper:#FFF9F4;--rose:#E8B7C8;--butter:#F5E6B8;--line:#CDAFC0;--width:1160px;--gutter:clamp(22px,5vw,76px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.75 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:5px}img,video{display:block;max-width:100%}h1,h2,h3,p{margin:0} .wrap{width:min(var(--width),calc(100% - var(--gutter)*2));margin:auto}.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.hero{background:var(--lilac);color:var(--red)}.header{height:76px;border-bottom:1px solid var(--red);display:flex;justify-content:space-between;align-items:center;position:relative}.brand{font:800 14px/1 Arial,sans-serif;letter-spacing:.12em}.brand small{font-size:10px;margin-left:10px;color:var(--ink)}.menu-button{border:0;background:transparent;font:700 13px Arial,sans-serif;letter-spacing:.13em;display:flex;align-items:center;gap:12px;min-height:44px}.menu-button span{font-size:21px}.menu-panel{position:absolute;right:0;top:65px;background:var(--paper);border:1px solid var(--red);z-index:20;padding:12px;width:210px;box-shadow:5px 5px 0 #a6243b25}.menu-panel[hidden]{display:none}.menu-panel a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.menu-panel a:last-child{border:0}.menu-panel a:hover{background:var(--lilac)}.hero-inner{padding:clamp(22px,4vh,48px) 0 22px}.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink);font-size:12px;font-weight:700}.wordmark{position:relative;margin:20px 0 22px;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:950;font-size:clamp(68px,16.7vw,220px);line-height:.78;letter-spacing:-.087em}.wordmark span{display:block;width:max-content;max-width:100%;white-space:nowrap}.wordmark .sugar{animation:enterL .85s cubic-bezier(.16,1,.3,1) both}.wordmark .planet{margin-left:auto;animation:enterR .85s .12s cubic-bezier(.16,1,.3,1) both}.wordmark .star{position:absolute;right:5%;top:7%;font:normal clamp(32px,6vw,76px)/1 Georgia,serif;color:var(--ink);animation:pop .7s .35s both}.hero-caption{position:absolute;left:0;bottom:5%;font:700 clamp(11px,1.25vw,17px)/1.65 "Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em;color:var(--ink);animation:fade .6s .3s both}.actions{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;border-top:1px solid var(--red);padding-top:18px}.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 23px;min-height:112px;border:1px solid var(--red);transition:transform .2s,box-shadow .2s,background .2s}.cta strong{display:block;font:italic bold clamp(23px,3vw,35px)/1.1 Georgia,serif;letter-spacing:-.04em;margin-bottom:7px}.cta b{display:block;font-size:clamp(13px,1.45vw,18px);line-height:1.5}.read{background:var(--red);color:var(--paper)}.love{background:var(--paper);color:var(--ink)}.cta .arrow,.outline-link .arrow,.link-row .arrow{font-size:29px;line-height:1;transition:transform .2s;flex:none}.cta:hover,.cta:focus-visible{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}.cta:hover .arrow,.outline-link:hover .arrow,.link-row:hover .arrow{transform:translate(4px,-4px)}.read:hover{background:#8E1F33}.love:hover{background:#F3E7EF}.cta:active{transform:translate(1px,1px);box-shadow:none}.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;font-size:11px;color:var(--ink)}.scroll-link{display:flex;align-items:center;gap:12px;font:700 10px Arial,sans-serif;letter-spacing:.15em;white-space:nowrap}.scroll-link span{font-size:20px}.ticker{background:var(--red);color:var(--paper);overflow:hidden;display:flex;align-items:center;gap:8px;padding:10px 0}.ticker-clip{overflow:hidden;flex:1;min-width:0}.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite;font:bold italic 24px/1.3 Georgia,serif;white-space:nowrap}.ticker-track span{padding-right:35px}.ticker:hover .ticker-track{animation-play-state:paused}.section{padding:clamp(65px,9vw,125px) 0}.section-heading{font:italic bold clamp(44px,6.6vw,94px)/.98 Georgia,serif;letter-spacing:-.065em;color:var(--red);margin:20px 0 24px}.section-copy{font-weight:700;font-size:16px;margin-bottom:13px}.section-desc{max-width:32em;font-size:14px;line-height:1.9}.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}.room-section{background:var(--paper)}.room-art{position:relative;display:flex;align-items:center;justify-content:center;padding:28px 14px 34px 14px;isolation:isolate}.art-backdrop{position:absolute;z-index:-1;width:min(90%,450px);aspect-ratio:1;border:1px dashed #c98fb4;border-radius:50%;background:#f7d9e94a}.room-window{width:min(590px,100%);transform:rotate(3deg);background:#fff8ee;border:2px solid #623b64;border-radius:18px;box-shadow:8px 10px 0 #b49cc0;overflow:hidden;position:relative;color:#623b64}.room-titlebar{display:flex;align-items:center;gap:8px;background:linear-gradient(#f3d7e6,#eec3d9);padding:10px 14px 10px 68px;border-bottom:2px solid #623b64}.room-key{color:#ce4e81}.room-title{flex:1;font:italic bold 17px Georgia,serif;letter-spacing:.03em;white-space:nowrap}.win-btns{display:inline-flex;gap:4px}.win-btns span{display:grid;place-content:center;width:22px;height:22px;background:#fff8ee;border:1.5px solid #623b64;border-radius:6px;font-size:11px;line-height:1}.room-screen{margin:12px 14px 0;padding:5px;border:2px solid #b98d4f;border-radius:10px;background:#3d2542;box-shadow:inset 0 0 0 2px #e6c794;position:relative}.room-media{aspect-ratio:1280/572;position:relative;overflow:hidden;border-radius:6px;background:#3d2542}.room-media img,.room-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.room-media video{opacity:0}.room-media.playable video{opacity:1}.room-bar{margin:12px 14px 14px;background:#fdf6ea;border:1.5px solid #e6c794;border-radius:12px;padding:10px 14px}.room-scene{font:700 13px/1.4 Georgia,"Yu Gothic",serif;letter-spacing:.12em}.room-controls{display:flex;align-items:center;gap:12px;margin-top:8px}.room-progress{flex:1;height:6px;background:#e5d9c8;border-radius:3px;position:relative}.room-progress-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#ce4e81;border-radius:3px}.room-progress-fill::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:#ce4e81}.room-pause,.room-volume{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid #623b64;background:#fff;color:#623b64;font-size:13px;display:grid;place-content:center;padding:0}.room-volume{border:none;background:transparent;font-size:19px}.art-sticker{position:absolute;top:24px;left:2px;transform:rotate(-14deg);border-radius:50%;border:1px solid #9470a4;background:#ffe9a8;color:#623b64;width:87px;height:70px;display:grid;place-content:center;text-align:center;font:italic bold 17px/1.05 Georgia,serif;box-shadow:3px 4px 0 #b49cc0;z-index:2}.art-ribbon{position:absolute;bottom:16px;right:0;z-index:2;background:#ce4e81;color:white;border-radius:20px;padding:9px 21px;font:italic 13px/1.3 Georgia,serif;transform:rotate(-8deg)}.media-note{font-size:11px;color:var(--ink);margin-top:8px;display:none}.media-note.visible{display:block}.game-section{background:var(--lilac)}.game-grid{grid-template-columns:1fr 1fr}.game-visual{display:flex;align-items:center;justify-content:center;min-height:340px;padding:24px;background:#f4eaf4;border:1px solid #cdaecf;position:relative}.game-visual img{max-height:405px;width:auto;max-width:100%;object-fit:contain;box-shadow:5px 7px 0 #57314824}.game-visual .mini-label{position:absolute;top:12px;left:14px;font:700 10px Arial;letter-spacing:.14em}.outline-link{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--red);background:var(--paper);padding:13px 18px;margin-top:28px;max-width:320px;color:var(--red);font-weight:800;transition:transform .2s,box-shadow .2s}.outline-link:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}.explore .section-heading{margin-bottom:42px}.link-row{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,.8fr) 40px;gap:18px;align-items:center;border-top:1px solid var(--line);padding:23px 4px;transition:padding .2s,background .2s}.link-row:last-child{border-bottom:1px solid var(--line)}.link-row:hover{background:#f7edf1;padding-left:12px}.link-row strong{font:800 clamp(28px,4.8vw,60px)/1.1 Arial,sans-serif;letter-spacing:-.045em;color:var(--red)}.link-row small{font-size:12px;color:var(--ink)}.information{background:#EDE2F0;padding-block:72px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.information h2{font:italic bold clamp(29px,4vw,48px)/1.1 Georgia,serif;color:var(--red);letter-spacing:-.04em;margin:15px 0 20px}.about summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-weight:700}.about summary::-webkit-details-marker{display:none}.about details[open] .plus{transform:rotate(45deg)}.about .plus{font-size:23px;transition:transform .2s}.bio{font-size:14px;white-space:pre-line;margin:18px 0}.bio a{text-decoration:underline}.news-list{padding:0;list-style:none;margin:0}.news-list li{border-top:1px solid var(--line);padding:13px 0;font-size:13px}.news-list li:last-child{border-bottom:1px solid var(--line)}.news-list time{display:block;font:700 11px Arial;color:var(--red);margin-bottom:5px}.subtle{display:inline-block;margin-top:14px;font-size:12px;text-decoration:underline;text-underline-offset:4px}.footer{background:var(--red);color:var(--paper);padding:46px 0 95px}.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.footer-title{font:italic bold clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em}.footer small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em}.footer a{font:700 11px Arial;letter-spacing:.12em}.fixed-nav{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;gap:6px;background:var(--paper);border:1px solid var(--red);padding:6px;box-shadow:3px 4px 0 #57314830;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .22s,transform .22s,visibility .22s}.fixed-nav.show{visibility:visible;opacity:1;transform:none}.fixed-nav a{font-weight:800;font-size:13px;padding:10px 15px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red);min-height:46px}.fixed-nav .read{background:var(--red)}.fixed-nav .love{background:var(--paper)}.fixed-nav a:hover{filter:brightness(.95)}.fixed-nav svg{width:19px;height:19px}.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s cubic-bezier(.16,1,.3,1)}.js .reveal.in{opacity:1;transform:none}.js .reveal.delay{transition-delay:.14s}
+@keyframes enterL{from{opacity:0;transform:translateX(-15%)}to{opacity:1;transform:none}}@keyframes enterR{from{opacity:0;transform:translateX(15%)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-20deg)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
+@media(min-width:1050px){.hero-inner{min-height:min(660px,calc(100svh - 126px));display:flex;flex-direction:column;justify-content:center}.wordmark{font-size:clamp(100px,15.1vw,195px);margin:28px 0 30px}}
+@media(max-width:760px){:root{--gutter:22px}.header{height:60px}.brand small{display:none}.hero-meta{font-size:10px}.eyebrow{font-size:10px}.hero-inner{padding-top:22px}.wordmark{font-size:clamp(55px,18vw,128px);margin:24px 0 20px;line-height:.84}.wordmark .star{font-size:30px;right:3%;top:2%}.hero-caption{position:static;font-size:13px;margin-top:18px}.hero-caption br{display:none}.actions{grid-template-columns:1fr;gap:9px;padding-top:13px}.cta{min-height:80px;padding:11px 16px}.cta strong{font-size:24px;margin-bottom:4px}.cta b{font-size:14px}.hero-bottom{margin-top:13px;align-items:flex-start;flex-direction:column;gap:10px}.scroll-link{align-self:flex-end}.ticker-track{font-size:19px}.ticker{padding:8px 0}.section{padding:65px 0}.split,.info-grid{grid-template-columns:1fr;gap:26px}.section-heading{font-size:clamp(50px,12vw,78px);margin:14px 0 17px}.room-art{padding:20px 5px 28px}.room-window{transform:none;box-shadow:5px 6px 0 #b49cc0}.room-titlebar{padding:8px 10px 8px 49px;gap:4px}.room-title{font-size:clamp(11px,3.5vw,16px)}.win-btns{gap:3px}.win-btns span{width:18px;height:18px;font-size:10px}.room-screen{margin:10px 9px 0}.room-bar{margin:9px 9px 12px;padding:9px 10px}.art-sticker{width:59px;height:49px;top:8px;left:-3px;font-size:12px}.art-ribbon{right:-3px;bottom:12px;font-size:10px;padding:6px 12px}.game-grid .game-visual{order:2}.game-visual{min-height:0;padding:22px}.game-visual img{max-height:340px}.link-row{grid-template-columns:26px minmax(0,1fr) 28px;gap:7px;padding:17px 0}.link-row strong{font-size:32px}.link-row .link-desc{grid-column:2;grid-row:2;font-size:12px}.link-row .arrow{grid-column:3;grid-row:1/3}.information{padding-block:55px}.info-grid{gap:36px}.footer{padding:36px 0 calc(115px + env(safe-area-inset-bottom))}.fixed-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:12px;padding:6px}.fixed-nav a{flex:1;flex-direction:column;gap:4px;padding:7px;border-radius:7px;font-size:12px}.fixed-nav a:first-child{flex:1.1}.footer-row{align-items:center}.footer-title{font-size:30px}}
+@media(max-width:365px){:root{--gutter:16px}.room-titlebar{padding-left:42px}.room-title{font-size:11px}.cta b{font-size:13px}.wordmark{font-size:18vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1!important;transform:none!important}.fixed-nav.show{transform:none}}
 
-.room-window { width: min(452px, 100%); transform: rotate(3deg); background: #fff8ee; border: 2px solid #623b64; border-radius: 18px; box-shadow: 8px 10px 0 #b49cc0; overflow: hidden; position: relative; z-index: 1; }
-.room-titlebar { display: flex; align-items: center; gap: 8px; background: linear-gradient(#f3d7e6, #eec3d9); padding: 9px 14px 9px 68px; border-bottom: 2px solid #623b64; }
-.room-key { display: inline-flex; color: #ce4e81; }
-.room-title { flex: 1; font: italic bold 16px Georgia,serif; color: var(--ink); letter-spacing: .03em; white-space: nowrap; }
-.win-btns { display: inline-flex; gap: 4px; }
-.win-btns span { display: inline-grid; place-content: center; width: 22px; height: 22px; background: #fff8ee; border: 1.5px solid #623b64; border-radius: 6px; font-size: 11px; line-height: 1; color: var(--ink); }
-.room-screen { margin: 12px 14px 0; padding: 5px; border: 2px solid #b98d4f; border-radius: 10px; background: #3d2542; box-shadow: inset 0 0 0 2px #e6c794; }
-.room-screen video { display: block; width: 100%; aspect-ratio: 1280 / 572; object-fit: cover; border-radius: 6px; background: #3d2542; }
-.room-bar { margin: 12px 14px 14px; background: #fdf6ea; border: 1.5px solid #e6c794; border-radius: 12px; padding: 10px 14px; }
-.room-scene { font: 700 13px/1.4 Georgia,'Yu Gothic',serif; letter-spacing: .14em; color: var(--ink); }
-.room-controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-.room-progress { flex: 1; height: 6px; background: #e5d9c8; border-radius: 3px; position: relative; }
-.room-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #ce4e81; border-radius: 3px; }
-.room-progress-fill::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: #ce4e81; }
-.room-pause { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid #623b64; background: #fff; color: var(--ink); font-size: 11px; cursor: pointer; display: grid; place-content: center; padding: 0; }
-.room-volume { display: inline-flex; color: var(--ink); }
-.content-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: 28px; align-items: start; }
-.panel { background: #fff7f1ee; border: 1.5px solid #c98fb4; border-radius: 19px; box-shadow: 4px 5px 0 #a376a761; }
-.updates, .more-links { padding: 27px 28px 24px; }
-.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 11px; border-bottom: 1px dashed #d3abbf; }
-.section-kicker { color: #ce4e81; font: 800 10px/1.4 Georgia,serif; letter-spacing: .17em; margin: 0 0 4px; }
-h2 { font: 900 23px/1.3 Georgia,'Yu Gothic',serif; letter-spacing: .055em; margin: 0; }
-h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
-.heading-decoration { width: 34px; height: 40px; object-fit: contain; }
-#news-list { padding: 0; list-style: none; margin: 8px 0 0; }
-#news-list li { padding: 14px 0; border-bottom: 1px solid #ead6df; font-size: 13px; line-height: 1.7; }
-#news-list li:last-child { border-bottom: none; }
-#news-list .date { display: block; font: 700 12px/1.6 Georgia,serif; color: var(--blue); margin-bottom: 5px; }
-#news-list a { text-decoration: none; font-weight: 750; overflow-wrap: anywhere; }
-#news-list a:hover { text-decoration: underline; }
-#news-list .news-loading { color: #8f7587; }
-.subtle-link { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 12px; color: var(--blue); text-decoration: none; margin-top: 10px; }
-.subtle-link:hover { text-decoration: underline; }
-.link-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; margin-top: 20px; }
-.link-row { display: flex; flex-direction: column; justify-content: center; position: relative; min-height: 86px; text-decoration: none; border-radius: 13px; border: 1px solid #c9a8c9; padding: 13px 16px; background: #ffd76a; transition: background .2s, transform .2s; }
-.link-row:nth-child(2) { background: #e9dded; }
-.link-row:nth-child(3) { background: #d8f2f8; }
-.link-row:nth-child(4) { background: #f7ead2; }
-.link-row:hover { transform: translateY(-3px); background: #f6e4ef; }
-.link-row h3 { font-size: 15px; margin: 0; line-height: 1.35; font-weight: 900; overflow-wrap: anywhere; }
-.link-row p { font-size: 13px; margin: 5px 13px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
-.link-arrow { position: absolute; right: 11px; top: 11px; font-size: 16px; color: var(--blue); }
-.about { margin: 24px 0 0; padding: 20px 27px 21px; }
-.about-head { display: flex; justify-content: space-between; align-items: center; }
-.about-flourish { display: flex; gap: 10px; align-items: center; } .about-flourish img { width: 26px; height: 30px; object-fit: contain; }
-.about-disclosure { margin-top: 16px; }
-.about-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; font-size: 13px; font-weight: 900; color: var(--blue); padding: 12px 15px; background: #f4e3ed; border-radius: 10px; list-style: none; }
-.about-disclosure summary::-webkit-details-marker { display: none; }
-.summary-mark { font-size: 20px; line-height: 1; }
-.about-disclosure[open] .summary-mark { transform: rotate(45deg); }
-.about-body { padding: 20px 14px 2px; }
-.about-body h3 { margin: 0 0 13px; font-size: 19px; }
-.about-body #bio { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; line-height: 2; }
-.about-body #bio a { color: var(--blue); }
-.site-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 34px 3px 42px; font: 800 11px/1.4 Georgia,serif; letter-spacing: .1em; }
-.footer-jp { font: 800 10px/1.4 'Yu Gothic',sans-serif; margin-left: 10px; letter-spacing: 0; }
-.site-footer a { color: var(--blue); font-size: 10px; text-decoration: none; }
-@media (max-width: 940px) {
-  .site-container { width: min(100% - 40px, 820px); }
-  .hero { grid-template-columns: 1.05fr .95fr; }
-  .hero-copy { padding: 42px 18px 35px 36px; }
-  .hero h1 { font-size: 49px; }
-  .hero-art { padding-right: 15px; }
-  .art-book { width: 210px; height: 282px; }
-  .book-title { font-size: 15px; }
-  .action-copy strong { font-size: 16px; }
+/* Keep the two short editorial titles on one line without crowding their columns. */
+.room-section .split > :first-child, .game-grid > :last-child { container-type: inline-size; min-width: 0; }
+.room-section .section-heading, .game-section .section-heading { white-space: nowrap; font-size: clamp(30px, 4.8vw, 68px); }
+@supports (font-size: 1cqi) {
+  .room-section .section-heading { font-size: clamp(28px, 15cqi, 76px); }
+  .game-section .section-heading { font-size: clamp(32px, 17cqi, 82px); }
 }
-@media (max-width: 700px) {
-  .site-container { width: min(100% - 28px, 520px); }
-  .site-header { min-height: 73px; padding: 7px 2px; }
-  .brand { font-size: 12px; letter-spacing: .08em; }
-  .brand-sub { display: none; }
-  .menu-button { font-size: 11px; padding: 9px 14px; }
-  .hero { display: flex; flex-direction: column; border-radius: 21px; }
-  .hero::after { inset: 8px; border-radius: 15px; }
-  .hero-copy { padding: 37px 24px 22px; }
-  .eyebrow { font-size: 9px; margin-bottom: 12px; }
-  .hero h1 { font-size: clamp(35px,10.8vw,54px); letter-spacing: .085em; }
-  .hero h1 span { font-size: 19px; }
-  .hero-text { font-size: 13px; margin: 16px 0 19px; }
-  .hero-sub { font-size: 11.5px; }
-  .primary-action { min-height: 75px; padding: 13px 15px; gap: 10px; }
-  .action-copy strong { font-size: clamp(14px,4.1vw,17px); }
-  .action-copy small { font-size: 9px; }
-  .action-symbol { font-size: 18px; }
-  .action-arrow { font-size: 22px; }
-  .secondary-action { min-height: 49px; }
-  .age-note { font-size: 10px; margin-top: 14px; }
-  .hero-art { padding: 16px 10px 22px; }
-  .room-window { transform: none; box-shadow: 5px 6px 0 #b49cc0; }
-  .room-titlebar { padding-left: 56px; }
-  .room-title { font-size: 14px; }
-  .art-backdrop { width: 210px; }
-  .art-book { height: 140px; width: 130px; transform: rotate(9deg); padding: 8px; border-radius: 3px 10px 10px 3px; box-shadow: 4px 5px 0 #b49cc0; }
-  .book-topline, .book-title, .book-bottomline { display: none; }
-  .book-heart { font-size: 46px; }
-  .art-sticker { top: 2px; left: 2px; width: 62px; height: 51px; font-size: 12px; }
-  .art-ribbon { bottom: 2px; right: 2px; font-size: 10px; padding: 6px 10px; }
-  .ornament-one { top: 0; right: 6px; font-size: 42px; }
-  .ornament-two { bottom: 4px; left: 6px; font-size: 36px; }
-  .ornament-three { top: 8px; right: 64px; font-size: 26px; }
-  .content-layout { grid-template-columns: 1fr; gap: 16px; margin-top: 21px; }
-  .updates, .more-links { min-height: 0; padding: 20px 20px 21px; }
-  h2 { font-size: 21px; }
-  h2 span { font-size: 12px; }
-  #news-list li { font-size: 12px; }
-  .link-grid { gap: 9px; margin-top: 15px; }
-  .link-row { min-height: 77px; padding: 11px 12px; }
-  .link-row h3 { font-size: 13px; }
-  .link-row p { font-size: 12px; }
-  .about { padding: 20px; margin-top: 16px; }
-  .site-footer { padding: 28px 3px 35px; }
-}
-@media (max-width: 360px) {
-  .site-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 11px 3px; }
-  .hero-copy { padding-left: 18px; padding-right: 18px; }
-  .action-copy strong { font-size: 13px; }
+@media (max-width:760px) {
+  .room-section .section-heading, .game-section .section-heading { font-size: clamp(30px, 10vw, 68px); }
 }
 
-.fixed-nav { display: none; }
-@media (max-width: 700px) {
-  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-  .fixed-nav {
-    display: flex; gap: 8px; position: fixed; z-index: 50;
-    left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
-    padding: 8px; background: #fff7f1; border: 1.5px solid #e6c794;
-    border-radius: 18px; box-shadow: 0 4px 14px rgba(98,59,100,.22);
-  }
-  .fixed-nav a {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 9px 4px; border-radius: 12px; text-decoration: none;
-    font-size: 13px; font-weight: 800; line-height: 1.3; color: #fff7f1;
-  }
-  .fixed-nav .fixed-nav-read { flex: 1.15; background: #ce4e81; }
-  .fixed-nav .fixed-nav-wave { flex: 1; background: #a376a7; }
-  .fixed-nav svg { width: 18px; height: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .primary-action, .secondary-action, .link-row { transition: none; } }
-</style>
-</head>
-<body id="top">
-  <main class="site-container">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="砂糖惑星 トップへ"><img class="brand-symbol" src="assets/stars.png" alt="" aria-hidden="true"> SUGAR PLANET <span class="brand-sub">/ 砂糖惑星</span></a>
-      <div class="menu-wrap">
-        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="true">MENU
-          <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14"/></svg>
-        </button>
-        <nav class="menu-panel" id="menu-panel" aria-label="ページ内メニュー" hidden>
-          <a href="#more-links"><span>01</span>LINKS</a>
-          <a href="#updates"><span>02</span>UPDATES</a>
-          <a href="#about"><span>03</span>ABOUT</a>
-        </nav>
-      </div>
-    </header>
+/* Room only: the original window becomes a compact playlist player. */
+.room-section{padding:clamp(45px,6vw,85px) 0;background:var(--paper)}
+.room-wrap{max-width:720px}.room-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.room-art{padding:30px 22px 36px;max-width:720px;margin:auto}.room-window{width:min(620px,100%);color:var(--ink);background:var(--paper);border-color:var(--ink);box-shadow:8px 10px 0 #C6A9CB;transform:rotate(1.5deg)}
+.room-titlebar{background:var(--lilac);border-color:var(--ink)}.room-key{color:var(--red)}.win-btns span{background:var(--paper);border-color:var(--ink)}
+.art-backdrop{background:#E7D8EA70;border-color:var(--line)}.room-screen{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 2px var(--lilac)}.room-bar{background:var(--paper);border-color:var(--line);margin-bottom:10px}.room-progress{background:#E7D8EA}.room-progress-fill,.room-progress-fill::after{background:var(--red)}.room-pause{background:var(--paper);border-color:var(--ink);color:var(--ink)}.room-volume{color:var(--ink)}.art-sticker{background:var(--butter);color:var(--ink);border-color:var(--ink);box-shadow:3px 4px 0 #C6A9CB}.art-ribbon{background:var(--red);color:var(--paper);bottom:14px}
+.room-playlist{margin:0 14px 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}.playlist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;background:var(--lilac);color:var(--ink);font:italic bold 17px/1.2 Georgia,serif}.playlist-count{font:700 10px/1.2 Arial,sans-serif;letter-spacing:.12em}.playlist-track{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) 20px;align-items:center;text-align:left;gap:8px;padding:9px 13px;min-height:42px;background:var(--paper);border:0;border-top:1px solid var(--line);color:var(--ink);font-size:13px;line-height:1.4}.playlist-track:hover{background:#F3E7EF}.playlist-track[aria-pressed=true]{background:var(--red);color:var(--paper);font-weight:700}.playlist-track:focus-visible{outline-offset:-3px;outline-color:var(--ink)}.playlist-track[aria-pressed=true]:focus-visible{outline-color:var(--paper)}.track-num{font:700 11px Arial,sans-serif;font-variant-numeric:tabular-nums}.track-state{text-align:center;font-size:17px}.track-title{min-width:0}.media-note.visible{font-size:10px;margin-top:5px;line-height:1.5}.room-scene{letter-spacing:.05em}
+@media(max-width:760px){.room-section{padding:35px 0 45px}.room-art{padding:18px 0 25px}.room-window{transform:none;box-shadow:5px 6px 0 #C6A9CB}.room-playlist{margin:0 9px 16px}.playlist-head{padding:8px 10px}.playlist-track{padding:9px 10px;min-height:43px}.art-ribbon{bottom:5px}.art-sticker{top:5px}.room-bar{margin-bottom:8px}.room-titlebar{padding-left:49px}.room-title{font-size:clamp(11px,3.5vw,16px)}}
+@media(max-width:365px){.room-titlebar{padding-left:40px}.room-title{font-size:11px}.win-btns span{width:15px;height:15px}}
+</style></head><body id="top">
+<main><section class="hero" aria-labelledby="hero-title"><div class="wrap"><header class="header"><a class="brand" href="#top">SUGAR PLANET <small>砂糖惑星</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" id="menu-button">MENU <span aria-hidden="true">☰</span></button><nav class="menu-panel" id="menu-panel" hidden aria-label="ページ内メニュー"><a href="#room">TODAY'S ROOM</a><a href="#game">MINI GAME</a><a href="#more-links">LINKS</a><a href="#about">ABOUT</a><a href="#updates">NEWS</a></nav></header><div class="hero-inner"><div class="hero-meta"><span class="eyebrow">PERSONAL WEBSITE / ORIGINAL BL FICTION</span><span>砂糖惑星</span></div><h1 class="wordmark" id="hero-title"><span class="sugar">SUGAR</span><span class="planet">PLANET.</span><i class="star" aria-hidden="true">✦</i><span class="hero-caption">一次創作BL<br>小説サイト</span></h1><div class="actions" id="main-actions"><a class="cta read" id="moonlight-main" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer"><div><strong>Read!</strong><b>ムーンライトノベルズで読む</b></div><span class="arrow" aria-hidden="true">↗</span></a><a class="cta love" id="wavebox-main" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer"><div><strong>Love!</strong><b>Waveboxで感想を送る</b></div><span class="arrow" aria-hidden="true">↗</span></a></div><div class="hero-bottom"><p>※ 18歳以上対象の作品を含みます。</p><a class="scroll-link" href="#room">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div></div></div></section>
+<div class="ticker"><div class="ticker-clip"><div class="ticker-track"><span>✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span><span aria-hidden="true">✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span></div></div></div>
+<section class="section room-section" id="room" aria-labelledby="room-heading"><div class="wrap room-wrap"><h2 id="room-heading" class="room-sr">Today's Room.</h2><div class="reveal"><div class="room-art"><div class="art-backdrop" aria-hidden="true"></div><div class="room-window"><div class="room-titlebar"><span class="room-key" aria-hidden="true">⚿</span><span class="room-title">Elios &amp; Valzen's Room</span><span class="win-btns" aria-hidden="true"><span>−</span><span>□</span><span>×</span></span></div><div class="room-screen"><div class="room-media" id="room-media"><img id="room-fallback" src="assets/room-ball-poster.jpg" alt="真夜中の舞踏会の参考静止画"><video id="room-video" muted loop playsinline preload="metadata" aria-label="エリオスとヴァルゼンの部屋の動画"></video></div></div><div class="room-bar"><div class="room-scene" id="room-scene">真夜中の舞踏会 ♡</div><div class="room-controls"><div class="room-progress" aria-hidden="true"><div class="room-progress-fill" id="room-progress-fill"></div></div><button class="room-pause" id="room-pause" type="button" aria-label="動画を再生">▶</button><button class="room-volume" id="room-volume" type="button" aria-label="ミュートを解除">♬</button></div><p class="media-note" id="media-note" role="status"></p></div><div class="room-playlist"><div class="playlist-head"><span>Today's Room.</span><span class="playlist-count">4 SCENES</span></div><div class="playlist-list" role="group" aria-label="シーンを選ぶ"><button type="button" class="playlist-track" data-scene="tea" aria-pressed="false"><span class="track-num">01</span><span class="track-title">午後のティールーム</span><span class="track-state" aria-hidden="true">›</span></button><button type="button" class="playlist-track" data-scene="castle" aria-pressed="false"><span class="track-num">02</span><span class="track-title">城の回廊</span><span class="track-state" aria-hidden="true">›</span></button><button type="button" class="playlist-track" data-scene="ball" aria-pressed="false"><span class="track-num">03</span><span class="track-title">真夜中の舞踏会</span><span class="track-state" aria-hidden="true">›</span></button><button type="button" class="playlist-track" data-scene="study" aria-pressed="false"><span class="track-num">04</span><span class="track-title">夜の書斎</span><span class="track-state" aria-hidden="true">›</span></button></div></div></div><div class="art-sticker" aria-hidden="true">read<br>me ! ♡</div><div class="art-ribbon" aria-hidden="true">My little bookshelf</div></div></div></div></section>
+<section class="section game-section" id="game"><div class="wrap split game-grid"><div class="game-visual reveal"><span class="mini-label">GAME SCREEN</span><img src="assets/game-screen.jpg" alt="ゲルハルトの護衛任務のゲーム画面の参考画像"></div><div class="reveal delay"><p class="eyebrow">02 / MINI GAME</p><h2 class="section-heading">Let's play!</h2><p class="section-copy">ゲルハルトの護衛任務</p><p class="section-desc">ヴァルゼンのもとへ向かうリスのゲルハルト。<br>種を飛ばし、光弾をバリアで跳ね返す、小さなアクションゲームです。</p><a class="outline-link" href="games/gerhard-escort/">ゲームで遊ぶ <span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
+<section class="section explore" id="more-links"><div class="wrap"><div class="reveal"><p class="eyebrow">03 / EXPLORE</p><h2 class="section-heading">More to explore.</h2></div><div class="reveal delay"><a class="link-row" href="novels.html"><span class="eyebrow">01</span><strong>NOVELS</strong><small class="link-desc">サイトで公開中の小説はこちら</small><span class="arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://www.alphapolis.co.jp/author/detail/816821140" target="_blank" rel="noopener noreferrer"><span class="eyebrow">02</span><strong>AlphaPolis</strong><small class="link-desc">オリジナル小説</small><span class="arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://x.com/sugarwakusei" target="_blank" rel="noopener noreferrer"><span class="eyebrow">03</span><strong>X / SNS</strong><small class="link-desc">日々のこと・更新のお知らせ・お返事</small><span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
+<section class="section information"><div class="wrap info-grid"><section class="about reveal" id="about"><p class="eyebrow">04 / PROFILE</p><h2>About me.</h2><details><summary>プロフィールを開く <span class="plus" aria-hidden="true">＋</span></summary><p class="bio"><strong>砂糖惑星</strong>
+本と<a href="https://pedia.watcha.com/ja-JP/users/Mr95nPDB8kqZP" target="_blank" rel="noopener noreferrer">洋画</a>と洋ドラと舞台が好き。
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">✦ WELCOME</p>
-        <h1 id="hero-title" class="sr-only">砂糖惑星</h1>
-        <p class="hero-text">一次創作BL小説</p>
-        <div class="hero-actions">
-          <a class="primary-action" id="moonlight-main" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer">
-            <span class="action-copy"><small>MAIN READING</small><strong>ムーンライトノベルズで読む</strong></span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="secondary-action" id="wavebox-main" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer">
-            <span class="wavebox-copy"><small>ひとこと等ありましたらとっても嬉しいです！♡♡</small><strong>Waveboxへ</strong></span>
-            <span class="action-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="age-note">※ 本サイトには18歳以上対象の作品が含まれます。<br>Elios & Valzen's Roomは日替わりで変わります(4パターン)</p>
-      </div>
-      <div class="hero-art">
-        <span class="ornament ornament-one" aria-hidden="true">✦</span>
-        <span class="ornament ornament-two" aria-hidden="true">✧</span>
-        <span class="ornament ornament-three" aria-hidden="true">♥</span>
-        <div class="art-backdrop" aria-hidden="true"></div>
-        <div class="room-window">
-          <div class="room-titlebar">
-            <span class="room-key" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16.5 16.5l3-3M13.8 13.8l2.4-2.4"/></svg></span>
-            <span class="room-title">Elios &amp; Valzen's Room</span>
-            <span class="win-btns" aria-hidden="true"><span>−</span><span>□</span><span>×</span></span>
-          </div>
-          <div class="room-screen">
-            <video id="room-video" autoplay muted loop playsinline preload="auto" aria-label="エリオスとヴァルゼンの部屋の動画"></video>
-          </div>
-          <div class="room-bar">
-            <div class="room-scene" id="room-scene">TODAY'S ROOM ♡</div>
-            <div class="room-controls">
-              <div class="room-progress" aria-hidden="true"><div class="room-progress-fill" id="room-progress-fill"></div></div>
-              <button class="room-pause" id="room-pause" type="button" aria-label="動画を一時停止">❚❚</button>
-              <span class="room-volume" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            </div>
-          </div>
-        </div>
-        <div class="art-sticker" aria-hidden="true">read<br>me ! <span>♡</span></div>
-        <div class="art-ribbon" aria-hidden="true">My little bookshelf</div>
-      </div>
-    </section>
-
-    <div class="content-layout">
-    <section class="more-links panel" id="more-links" aria-labelledby="links-title">
-      <div class="section-heading">
-        <div><p class="section-kicker">01 / FIND ME HERE</p><h2 id="links-title">LINKS <span>&amp; MORE</span></h2></div>
-        <img class="heading-decoration" src="assets/stars.png" alt="" aria-hidden="true">
-      </div>
-      <div id="link-list" class="link-grid"><a class="link-row" href="https://x.com/sugarwakusei" target="_blank" rel="noopener noreferrer"><h3>X / SNS</h3><p>日々のこと・更新のお知らせ・お返事</p><span class="link-arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://www.alphapolis.co.jp/author/detail/816821140" target="_blank" rel="noopener noreferrer"><h3>AlphaPolis</h3><p>オリジナル小説</p><span class="link-arrow" aria-hidden="true">↗</span></a><a class="link-row" href="https://zakamisori.github.io/sugarplanet/novels.html"><h3>NOVELS</h3><p>サイトで公開中の小説はこちら</p><span class="link-arrow" aria-hidden="true">→</span></a><a class="link-row" href="https://zakamisori.github.io/sugarplanet/games/gerhard-escort/"><h3>GAME</h3><p>ゲルハルトの護衛任務（原作小説のゲーム）</p><span class="link-arrow" aria-hidden="true">↗</span></a></div>
-    </section>
-
-    <section class="updates panel" id="updates" aria-labelledby="updates-title">
-      <div class="section-heading">
-        <div><p class="section-kicker">02 / WHAT'S NEW</p><h2 id="updates-title">NEWS <span>&amp; UPDATES</span></h2></div>
-        <img class="heading-decoration" src="assets/vase.png" alt="" aria-hidden="true">
-      </div>
-      <ul id="news-list" aria-live="polite"><li class="news-loading">読み込み中…</li></ul>
-      <a class="subtle-link" href="https://zakamisori.github.io/sugarplanet/novels.html">サイト内の小説一覧を見る <span aria-hidden="true">↗</span></a>
-    </section>
-    </div>
-
-    <section class="about panel" id="about" aria-labelledby="about-title">
-      <div class="about-head">
-        <div><p class="section-kicker">03 / PROFILE</p><h2 id="about-title">ABOUT <span>ME</span></h2></div>
-        <div class="about-flourish" aria-hidden="true"><img src="assets/cat.png" alt="" style="width:46px;height:46px"></div>
-      </div>
-      <details class="about-disclosure">
-        <summary><span>プロフィールを開く</span><span class="summary-mark" aria-hidden="true">＋</span></summary>
-        <div class="about-body"><h3 id="name">砂糖惑星</h3><p id="bio">本と<a href="https://pedia.watcha.com/ja-JP/users/Mr95nPDB8kqZP" target="_blank" rel="noopener noreferrer">洋画</a>と洋ドラと舞台が好き。
- 
 一次創作の小説を書いています。
 受けは大きければ大きいほど嬉しい。
 狂人なのですぐに産卵させます。
-　
-あまりにも似た傾向の男を好きになるので、もう自分で書いちゃえば？！と思って創作を始めました。　
-　
+
+あまりにも似た傾向の男を好きになるので、もう自分で書いちゃえば？！と思って創作を始めました。
+
 作品や創作のお知らせなどは
-それぞれのリンク先へ。</p></div>
-      </details>
-    </section>
-
-
-    <footer class="site-footer">
-      <span><img src="assets/heart.png" alt="" aria-hidden="true" style="width:17px;height:20px;object-fit:contain;vertical-align:-4px"> SUGAR PLANET <span class="footer-jp">砂糖惑星</span></span>
-      <a href="#top">PAGE TOP ↑</a>
-    </footer>
-  </main>
-  <script src="content.js"></script>
-  <script>
-    (async () => {
-      const list = document.getElementById('news-list');
-      if (!list) return;
-      const api = 'https://api.github.com/repos/ZAkamisori/sugarplanet';
-      const fallbackTitles = {
-        'novel.html': '路地裏で拾った犬が、大企業のCEOでした①',
-        'novel2.html': '人外に拾われた軍人の異界暮らし⓵',
-        'novel3.html': '人外に拾われた軍人の異界暮らし⓶'
-      };
-      const fmt = t => {
-        const d = new Date(t);
-        const p = n => String(n).padStart(2, '0');
-        return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
-      };
-      async function publishedAt(file) {
-        const url = `${api}/commits?sha=main&path=${encodeURIComponent('novels/' + file)}&per_page=100`;
-        let res = await fetch(url);
-        if (!res.ok) throw new Error('commits');
-        let commits = await res.json();
-        const lastUrl = res.headers.get('Link')?.match(/<([^>]+)>;\s*rel="last"/)?.[1];
-        if (lastUrl) {
-          res = await fetch(lastUrl);
-          if (res.ok) commits = await res.json();
-        }
-        if (!Array.isArray(commits) || !commits.length) throw new Error('no commits');
-        return new Date(commits[commits.length - 1].commit.committer.date).getTime();
-      }
-      async function novelTitle(file) {
-        try {
-          const res = await fetch(`novels/${encodeURIComponent(file)}`);
-          if (!res.ok) throw new Error('page');
-          const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-          return doc.querySelector('h1')?.textContent?.trim() || fallbackTitles[file] || file.replace('.html', '');
-        } catch (e) {
-          return fallbackTitles[file] || file.replace('.html', '');
-        }
-      }
-      try {
-        const res = await fetch(`${api}/contents/novels`);
-        if (!res.ok) throw new Error('contents');
-        const num = name => { const m = name.match(/novel(\d*)\.html/i); return !m || m[1] === '' ? 1 : Number(m[1]); };
-        const files = (await res.json())
-          .filter(x => x.type === 'file' && /^novel\d*\.html$/i.test(x.name))
-          .sort((a, b) => num(b.name) - num(a.name))
-          .slice(0, 2);
-        const items = [];
-        for (const f of files) {
-          const [t, title] = await Promise.all([publishedAt(f.name), novelTitle(f.name)]);
-          items.push({ file: f.name, title, t });
-        }
-        items.sort((a, b) => b.t - a.t);
-        list.replaceChildren(...items.map(({ file, title, t }) => {
-          const li = document.createElement('li');
-          const span = document.createElement('span');
-          span.className = 'date';
-          span.textContent = fmt(t);
-          const a = document.createElement('a');
-          a.href = `novels/${file}`;
-          a.textContent = `『${title}』を公開しました`;
-          li.append(span, a);
-          return li;
-        }));
-      } catch (e) {
-        list.replaceChildren();
-      }
-    })();
-  </script>
-
+それぞれのリンク先へ。</p></details></section><section id="updates" class="reveal delay"><p class="eyebrow">05 / SITE UPDATES</p><h2>News &amp; Updates.</h2><ul class="news-list" id="news-list" aria-live="polite"><li>サイト内の小説更新情報を取得中…</li></ul><a class="subtle" href="novels.html">サイト内の小説一覧を見る ↗</a></section></div></section>
+<footer class="footer"><div class="wrap footer-row"><div><p class="footer-title">Thank you for visiting.</p><small>SUGAR PLANET / 砂糖惑星</small></div><a href="#top">PAGE TOP ↑</a></div></footer></main>
+<nav class="fixed-nav" id="fixed-nav" aria-label="小説と感想へのリンク"><a class="read" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 3 5 4 3 4v15c4 0 6 0 9 2 3-2 5-2 9-2V4c-2 0-6-1-9 2v15"/></svg>小説を読む</a><a class="love" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C8 17 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-6 9-10 13Z"/></svg>感想を送る</a></nav>
 <script>
-(function () {
-  var scenes = [
-    { src: 'assets/room-tea.mp4', poster: 'assets/room-tea-poster.jpg', title: '午後のティールーム ♡' },
-    { src: 'assets/room-castle.mp4', poster: 'assets/room-castle-poster.jpg', title: '城の回廊 ♡' },
-    { src: 'assets/room-ball.mp4', poster: 'assets/room-ball-poster.jpg', title: '真夜中の舞踏会 ♡' },
-    { src: 'assets/room-study.mp4', poster: 'assets/room-study-poster.jpg', title: '夜の書斎 ♡' }
-  ];
-  var jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
-  var day = Math.floor(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()) / 86400000);
-  var scene = scenes[((day % scenes.length) + scenes.length) % scenes.length];
-  var video = document.getElementById('room-video');
-  var label = document.getElementById('room-scene');
-  var fill = document.getElementById('room-progress-fill');
-  var pauseBtn = document.getElementById('room-pause');
-  label.textContent = scene.title;
-  video.poster = scene.poster;
-  video.src = scene.src;
-  video.addEventListener('timeupdate', function () {
-    if (video.duration) fill.style.width = (video.currentTime / video.duration * 100) + '%';
-  });
-  pauseBtn.addEventListener('click', function () {
-    if (video.paused) { video.play(); pauseBtn.textContent = '❚❚'; pauseBtn.setAttribute('aria-label', '動画を一時停止'); }
-    else { video.pause(); pauseBtn.textContent = '▶'; pauseBtn.setAttribute('aria-label', '動画を再生'); }
-  });
-})();
-</script>
-<nav class="fixed-nav" aria-label="小説と感想へのリンク">
-  <a class="fixed-nav-read" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.5-1.6-3.6-2.4-6-2.4H4v14.8h2c2.4 0 4.5.8 6 2.4 1.5-1.6 3.6-2.4 6-2.4h2V3.6h-2c-2.4 0-4.5.8-6 2.4z"/><path d="M12 6v14.8"/></svg>
-    小説を読む
-  </a>
-  <a class="fixed-nav-wave" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2z"/></svg>
-    感想を送る
-  </a>
-</nav>
-<script>
-(function () {
-  var button = document.getElementById('menu-button');
-  var panel = document.getElementById('menu-panel');
-  if (!button || !panel) return;
-  function close() {
-    panel.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-  }
-  button.addEventListener('click', function () {
-    var open = panel.hidden;
-    panel.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-  });
-  panel.addEventListener('click', function (event) {
-    if (event.target.closest('a')) close();
-  });
-  document.addEventListener('click', function (event) {
-    if (!panel.hidden && !event.target.closest('.menu-wrap')) close();
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') close();
-  });
-})();
-</script>
-</body></html>
+const BASE='';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menu=document.getElementById('menu-button'),panel=document.getElementById('menu-panel');function closeMenu(){panel.hidden=true;menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{panel.hidden=!panel.hidden;menu.setAttribute('aria-expanded',String(!panel.hidden))});panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!menu.contains(e.target))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeMenu();menu.focus()}});
+if('IntersectionObserver'in window&&!reduce){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+const nav=document.getElementById('fixed-nav'),actions=document.getElementById('main-actions');function navState(){nav.classList.toggle('show',actions.getBoundingClientRect().bottom<0)}window.addEventListener('scroll',navState,{passive:true});window.addEventListener('resize',navState);navState();
+const scenes=[['tea','午後のティールーム ♡'],['castle','城の回廊 ♡'],['ball','真夜中の舞踏会 ♡'],['study','夜の書斎 ♡']];
+const day=Math.floor((Date.now()+9*3600000)/86400000);
+const vid=document.getElementById('room-video'),media=document.getElementById('room-media'),fallback=document.getElementById('room-fallback'),label=document.getElementById('room-scene'),pause=document.getElementById('room-pause'),volume=document.getElementById('room-volume'),fill=document.getElementById('room-progress-fill'),note=document.getElementById('media-note');
+const offlinePoster=fallback.src;const tracks=[...document.querySelectorAll('.playlist-track')];let scene,requested=false,loaded=false,revision=0;
+function setNote(message=''){note.textContent=message;note.classList.toggle('visible',!!message)}
+function sync(){pause.textContent=vid.paused?'▶':'❚❚';pause.setAttribute('aria-label',vid.paused?'動画を再生':'動画を一時停止');tracks.forEach(b=>{b.querySelector('.track-state').textContent=b.dataset.scene===scene?.[0]?(vid.paused?'▶':'❚❚'):'›'})}
+function selectScene(next,autoplay=false){scene=next;const current=++revision;requested=false;loaded=false;vid.pause();vid.removeAttribute('src');vid.removeAttribute('poster');vid.load();media.classList.remove('playable');fill.style.width='0%';fallback.src=offlinePoster;fallback.alt='真夜中の舞踏会の参考静止画';label.textContent=scene[1];setNote('');tracks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene[0])));sync();const poster=BASE+'assets/room-'+scene[0]+'-poster.jpg';const test=new Image();test.onload=()=>{if(current!==revision)return;fallback.src=poster;fallback.alt=scene[1];vid.poster=poster;if(!loaded)setNote('')};test.onerror=()=>{if(current===revision&&!loaded)setNote('参考静止画：真夜中の舞踏会（動画未接続）')};test.src=poster;if(autoplay)loadVideo(true)}
+function loadVideo(autoplay){if(!requested){requested=true;vid.src=BASE+'assets/room-'+scene[0]+'.mp4';vid.load()}if(autoplay)vid.play().catch(()=>sync())}
+vid.addEventListener('play',sync);vid.addEventListener('pause',sync);vid.addEventListener('loadeddata',()=>{loaded=true;media.classList.add('playable');setNote('');label.textContent=scene[1]});vid.addEventListener('timeupdate',()=>{if(Number.isFinite(vid.duration)&&vid.duration>0)fill.style.width=100*vid.currentTime/vid.duration+'%'});vid.addEventListener('error',()=>{if(!requested)return;media.classList.remove('playable');setNote(fallback.src===offlinePoster?'参考静止画：真夜中の舞踏会（動画未接続）':'動画未接続・静止画を表示中');sync()});
+selectScene(scenes[((day%scenes.length)+scenes.length)%scenes.length]);
+if('IntersectionObserver'in window){const roomObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){loadVideo(!reduce);roomObs.disconnect()}},{rootMargin:'150px'});roomObs.observe(media)}else loadVideo(!reduce);
+tracks.forEach(b=>b.addEventListener('click',()=>{const next=scenes.find(s=>s[0]===b.dataset.scene);if(next[0]===scene[0]){loadVideo(true)}else selectScene(next,true)}));pause.addEventListener('click',()=>{if(vid.paused){loadVideo(true)}else vid.pause()});volume.addEventListener('click',()=>{vid.muted=!vid.muted;volume.setAttribute('aria-label',vid.muted?'ミュートを解除':'ミュートする');volume.textContent=vid.muted?'♬':'♪'});
+(async()=>{const list=document.getElementById('news-list'),api='https://api.github.com/repos/ZAkamisori/sugarplanet';const fallbackTitles={'novel.html':'路地裏で拾った犬が、大企業のCEOでした①','novel2.html':'人外に拾われた軍人の異界暮らし⓵','novel3.html':'人外に拾われた軍人の異界暮らし⓶'};const num=n=>{const m=n.match(/novel(\d*)\.html/i);return m&&m[1]?Number(m[1]):1};const fmt=t=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(t).replaceAll('/','.');async function publishedAt(file){let r=await fetch(`${api}/commits?sha=main&path=${encodeURIComponent('novels/'+file)}&per_page=100`);if(!r.ok)throw Error('commits');let commits=await r.json();const last=r.headers.get('Link')?.match(/<([^>]+)>;\s*rel="last"/)?.[1];if(last){r=await fetch(last);if(r.ok)commits=await r.json()}if(!commits.length)throw Error('empty');return new Date(commits[commits.length-1].commit.committer.date).getTime()}async function novelTitle(file){try{const r=await fetch(BASE+'novels/'+encodeURIComponent(file));if(!r.ok)throw Error();return new DOMParser().parseFromString(await r.text(),'text/html').querySelector('h1')?.textContent?.trim()||fallbackTitles[file]||file}catch{return fallbackTitles[file]||file}}function render(items){list.replaceChildren(...items.map(({file,title,t})=>{const li=document.createElement('li'),a=document.createElement('a');if(t){const time=document.createElement('time');time.textContent=fmt(t);time.dateTime=new Date(t).toISOString();li.append(time)}a.href=BASE+'novels/'+file;a.textContent='『'+title+'』'+(t?'を公開しました':'');li.append(a);return li}))}try{const r=await fetch(api+'/contents/novels');if(!r.ok)throw Error();const files=(await r.json()).filter(x=>x.type==='file'&&/^novel\d*\.html$/i.test(x.name)).sort((a,b)=>num(b.name)-num(a.name)).slice(0,2);const items=await Promise.all(files.map(async f=>({file:f.name,title:await novelTitle(f.name),t:await publishedAt(f.name)})));items.sort((a,b)=>b.t-a.t);render(items)}catch{render([{file:'novel3.html',title:fallbackTitles['novel3.html']},{file:'novel2.html',title:fallbackTitles['novel2.html']}]);const li=document.createElement('li');li.textContent='更新日時は取得できませんでした。';li.style.fontSize='11px';list.append(li)}})();
+</script></body></html>
