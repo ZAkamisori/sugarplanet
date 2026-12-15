@@ -1,171 +1,25 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2d3e2">
-  <meta name="description" content="砂糖惑星で公開している連載小説の各話一覧です。">
-  <title>小説一覧 | 砂糖惑星</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#E7D8EA"><meta name="description" content="砂糖惑星で公開している連載小説の各話一覧です。"><title>小説一覧 | 砂糖惑星</title>
 <style>
-:root{--lilac:#E7D8EA;--red:#A6243B;--ink:#573148;--paper:#FFF9F4;--rose:#E8B7C8;--butter:#F5E6B8;--line:#CDAFC0;--width:1160px;--gutter:clamp(22px,5vw,76px)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.75 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(var(--width),calc(100% - var(--gutter)*2));margin:auto}
-.header{height:76px;border-bottom:1px solid var(--red);display:flex;justify-content:space-between;align-items:center;position:relative}
-.brand{font:800 14px/1 Arial,sans-serif;letter-spacing:.12em}
-.brand small{font-size:10px;margin-left:10px}
-.menu-button{border:0;background:transparent;font:700 13px Arial,sans-serif;letter-spacing:.13em;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;color:var(--ink)}
-.menu-panel{position:absolute;right:0;top:65px;background:var(--paper);border:1px solid var(--red);z-index:20;padding:12px;width:210px;box-shadow:5px 5px 0 #a6243b25}
-.menu-panel a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
-.menu-panel a:last-child{border-bottom:0}
-.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.page-head{padding:clamp(45px,6vw,85px) 0 10px}
-.page-title{font:italic bold clamp(52px,8vw,104px)/.98 Georgia,serif;letter-spacing:-.05em;color:var(--red);margin:18px 0 14px}
-.subheading{font-size:15px;margin:0}
-.rule{height:1px;background:var(--red);opacity:.55;margin:34px 0 0}
-.status{margin:34px 0;color:var(--ink)}
-.chapter-list{list-style:none;margin:34px 0 90px;padding:0;display:grid;gap:14px}
-.chapter-link{display:grid;grid-template-columns:130px 1fr 30px;align-items:center;gap:18px;padding:24px 26px;border:1px solid var(--red);background:var(--paper);box-shadow:5px 6px 0 #a6243b22;transition:transform .15s,box-shadow .15s}
-.chapter-link:hover{transform:translate(-2px,-2px);box-shadow:8px 9px 0 #a6243b2e}
-.chapter-list li:nth-child(3n+1) .chapter-link{background:var(--butter)}
-.chapter-list li:nth-child(3n+2) .chapter-link{background:var(--lilac)}
-.chapter-list li:nth-child(3n) .chapter-link{background:#F6DFE9}
-.number{font:700 11px Arial,sans-serif;letter-spacing:.16em}
-.chapter-title{font:italic bold clamp(19px,2.6vw,27px)/1.35 Georgia,"Yu Mincho",serif}
-.arrow{font-size:20px;text-align:right;color:var(--red)}
-.back-row{margin:0 0 70px}
-.back-link{font:700 12px Arial,sans-serif;letter-spacing:.12em;border-bottom:1px solid var(--red);padding-bottom:3px}
-.footer{background:var(--red);color:var(--paper);padding:46px 0 95px}
-.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.footer-title{font:italic bold clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em;margin:0}
-.footer small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em}
-.footer a{font:700 11px Arial;letter-spacing:.12em}
-.fixed-nav{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;gap:6px;background:var(--paper);border:1px solid var(--red);padding:6px;box-shadow:3px 4px 0 #57314830}
-.fixed-nav a{font-weight:800;font-size:13px;padding:10px 15px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red);min-height:46px}
-.fixed-nav .read{background:var(--red);color:var(--paper);flex:1.15}
-.fixed-nav .love{background:var(--lilac);color:var(--ink);flex:1}
-.fixed-nav svg{width:19px;height:19px}
-@media(max-width:760px){
-:root{--gutter:22px}
-.header{height:60px}.brand small{display:none}.eyebrow{font-size:10px}
-.chapter-link{grid-template-columns:1fr 24px;padding:20px}
-.number{grid-column:1/-1}
-.footer{padding:36px 0 calc(115px + env(safe-area-inset-bottom))}
-.footer-title{font-size:30px}
-.fixed-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:12px}
-.fixed-nav a{flex-direction:column;gap:4px;padding:7px;border-radius:7px;font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
-<body id="top">
-<div class="wrap">
-<header class="header"><a class="brand" href="./">SUGAR PLANET <small>砂糖惑星</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" id="menu-button">MENU <span aria-hidden="true">☰</span></button><nav class="menu-panel" id="menu-panel" hidden aria-label="サイト内メニュー"><a href="./#room">TODAY'S ROOM</a><a href="./#game">MINI GAME</a><a href="./#more-links">LINKS</a><a href="./#about">ABOUT</a><a href="./#updates">NEWS</a></nav></header>
-<main>
-<section class="page-head" aria-labelledby="page-title">
-<p class="eyebrow">01 / Novels</p>
-<h1 class="page-title" id="page-title">Novels.</h1>
-<p class="subheading">連載小説・各話一覧</p>
-<div class="rule" aria-hidden="true"></div>
-<p id="status" class="status" role="status" aria-live="polite">各話を読み込んでいます…</p>
-<ol id="chapter-list" class="chapter-list" aria-label="小説の各話"></ol>
-<p class="back-row"><a class="back-link" href="./">← 砂糖惑星へ戻る</a></p>
-</section>
-</main>
-</div>
-<footer class="footer"><div class="wrap footer-row"><div><p class="footer-title">Thank you for visiting.</p><small>SUGAR PLANET / 砂糖惑星</small></div><a href="#top">PAGE TOP ↑</a></div></footer>
+:root{--lilac:#E7D8EA;--red:#A6243B;--ink:#573148;--paper:#FFF9F4;--rose:#E8B7C8;--line:#CDAFC0;--width:1160px;--gutter:clamp(22px,5vw,76px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.75 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:5px}h1,h2,p{margin:0}.wrap{width:min(var(--width),calc(100% - var(--gutter)*2));margin:auto}.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.hero{background:var(--lilac);color:var(--red)}.header{height:76px;border-bottom:1px solid var(--red);display:flex;justify-content:space-between;align-items:center;position:relative}.brand{font:800 14px/1 Arial,sans-serif;letter-spacing:.12em}.brand small{font-size:10px;margin-left:10px;color:var(--ink)}.menu-button{border:0;background:transparent;font:700 13px Arial,sans-serif;letter-spacing:.13em;display:flex;align-items:center;gap:12px;min-height:44px}.menu-button span{font-size:21px}.menu-panel{position:absolute;right:0;top:65px;background:var(--paper);border:1px solid var(--red);z-index:20;padding:12px;width:210px;box-shadow:5px 5px 0 #a6243b25;color:var(--ink)}.menu-panel[hidden]{display:none}.menu-panel a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}.menu-panel a:last-child{border:0}.menu-panel a:hover{background:var(--lilac)}
+.hero-inner{padding:clamp(30px,5vw,62px) 0 clamp(30px,4vw,54px)}.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.breadcrumb{font-size:12px;font-weight:700}.breadcrumb a{text-decoration:underline;text-underline-offset:4px}.wordmark{font:950 clamp(64px,15vw,198px)/.88 'Arial Black','Helvetica Neue',Arial,sans-serif;letter-spacing:-.075em;margin:23px 0 28px;white-space:nowrap;animation:enter .85s cubic-bezier(.16,1,.3,1) both}.hero-bottom{border-top:1px solid var(--red);padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--ink)}.hero-bottom h2{font-size:clamp(16px,2vw,23px);letter-spacing:.035em}.hero-bottom a{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}.hero-bottom a span{font-size:20px;margin-left:8px}.ticker{background:var(--red);color:var(--paper);overflow:hidden;padding:9px 0}.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite;font:bold italic 22px/1.3 Georgia,serif;white-space:nowrap}.ticker-track span{padding-right:35px}.ticker:hover .ticker-track{animation-play-state:paused}
+.catalog{padding:clamp(48px,7vw,95px) 0 clamp(62px,8vw,112px)}.catalog-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:30px}.section-heading{font:italic bold clamp(37px,5.5vw,72px)/1 Georgia,serif;letter-spacing:-.045em;color:var(--red);margin-top:14px}.count{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.15em;white-space:nowrap;padding-bottom:4px}.status{font-size:12px;margin:0 0 12px}.chapter-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--red)}.chapter-list li{border-bottom:1px solid var(--line)}.chapter-list li:last-child{border-bottom-color:var(--red)}.chapter-link{display:grid;grid-template-columns:110px minmax(0,1fr) 42px;gap:24px;align-items:center;padding:26px 6px;min-height:112px;transition:background .2s,padding .2s}.chapter-link:hover,.chapter-link:focus-visible{background:#F2E6EE;padding-left:16px}.number{display:flex;flex-direction:column;gap:3px;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.16em;color:var(--red)}.number b{font:800 40px/.98 Arial,sans-serif;letter-spacing:-.065em}.chapter-title{font:700 clamp(17px,2.05vw,25px)/1.65 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;overflow-wrap:anywhere;line-break:strict}.arrow{font:400 30px/1 Georgia,serif;color:var(--red);text-align:right;transition:transform .2s}.chapter-link:hover .arrow{transform:translateX(4px)}.back-row{margin:32px 0 0}.back-link{font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--red)}.back-link:hover{color:var(--red)}
+.footer{background:var(--red);color:var(--paper);padding:46px 0 105px}.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.footer-title{font:italic bold clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em}.footer small{display:block;margin-top:12px;font-size:11px;letter-spacing:.1em}.footer a{font:700 11px Arial;letter-spacing:.12em;white-space:nowrap}.fixed-nav{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;gap:6px;background:var(--paper);border:1px solid var(--red);padding:6px;box-shadow:3px 4px 0 #57314830}.fixed-nav a{font-weight:800;font-size:13px;padding:10px 15px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red);min-height:46px;transition:background .2s}.fixed-nav .read{background:var(--red);color:var(--paper)}.fixed-nav .love{background:var(--paper);color:var(--ink)}.fixed-nav .read:hover{background:#8E1F33}.fixed-nav .love:hover{background:#F3E7EF}.fixed-nav svg{width:19px;height:19px}
+@keyframes enter{from{opacity:0;transform:translateX(-9%)}to{opacity:1;transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:760px){:root{--gutter:22px}.header{height:60px}.brand small{display:none}.hero-meta .eyebrow{font-size:9px}.breadcrumb{font-size:10px}.wordmark{font-size:clamp(48px,17.6vw,128px);margin:22px 0;letter-spacing:-.075em}.hero-inner{padding:24px 0 26px}.hero-bottom{padding-top:13px;align-items:flex-start}.hero-bottom h2{font-size:15px}.hero-bottom a{font-size:9px}.hero-bottom a span{font-size:16px;margin-left:3px}.ticker-track{font-size:19px}.catalog-head{margin-bottom:24px}.section-heading{font-size:43px}.chapter-link{grid-template-columns:48px minmax(0,1fr) 22px;gap:12px;min-height:100px;padding:20px 1px}.chapter-link:hover,.chapter-link:focus-visible{padding-left:4px}.number{font-size:8px;letter-spacing:.08em}.number b{font-size:28px}.chapter-title{font-size:16px;line-height:1.65}.arrow{font-size:24px}.fixed-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:12px;padding:6px}.fixed-nav a{flex:1;flex-direction:column;gap:4px;padding:7px;border-radius:7px;font-size:12px}.fixed-nav a:first-child{flex:1.1}.footer{padding:36px 0 calc(115px + env(safe-area-inset-bottom))}.footer-row{align-items:center}.footer-title{font-size:30px}}
+@media(max-width:365px){:root{--gutter:16px}.chapter-link{gap:8px;grid-template-columns:42px minmax(0,1fr) 18px}.hero-bottom h2{font-size:14px}.wordmark{font-size:18vw}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body id="top">
+<header class="hero"><div class="wrap"><div class="header"><a class="brand" href="./">SUGAR PLANET <small>砂糖惑星</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" id="menu-button">MENU <span aria-hidden="true">☰</span></button><nav class="menu-panel" id="menu-panel" hidden aria-label="サイト内メニュー"><a href="./">TOP</a><a href="./#room">TODAY'S ROOM</a><a href="./#game">MINI GAME</a><a href="./#more-links">LINKS</a><a href="./#about">ABOUT</a><a href="./#updates">NEWS</a></nav></div><div class="hero-inner"><div class="hero-meta"><span class="eyebrow">SUGAR PLANET / ORIGINAL BL FICTION</span><span class="breadcrumb"><a href="./">TOP</a> / NOVELS</span></div><h1 class="wordmark">NOVELS.</h1><div class="hero-bottom"><h2>連載小説・各話一覧</h2><a href="#chapter-index" data-local>VIEW INDEX <span aria-hidden="true">↓</span></a></div></div></div></header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span><span>✦ SUGAR PLANET　♡　ORIGINAL BL FICTION　✦　SUGAR PLANET　♡　ORIGINAL BL FICTION　</span></div></div>
+<main class="catalog wrap" id="chapter-index"><div class="catalog-head"><div><p class="eyebrow">01 / Site novels</p><h2 class="section-heading">Story index.</h2></div><span class="count" id="chapter-count">03 ENTRIES</span></div><p class="status" id="status" role="status" hidden></p><ol class="chapter-list" id="chapter-list" aria-label="小説の各話"><li><a class="chapter-link" href="novels/novel.html"><span class="number">CHAPTER<b>01</b></span><span class="chapter-title">路地裏で拾った犬が、大企業のCEOでした①</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="chapter-link" href="novels/novel2.html"><span class="number">CHAPTER<b>02</b></span><span class="chapter-title">人外に拾われた軍人の異界暮らし⓵</span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="chapter-link" href="novels/novel3.html"><span class="number">CHAPTER<b>03</b></span><span class="chapter-title">人外に拾われた軍人の異界暮らし⓶</span><span class="arrow" aria-hidden="true">→</span></a></li></ol><p class="back-row"><a class="back-link" href="./">← 砂糖惑星へ戻る</a></p></main>
+<footer class="footer"><div class="wrap footer-row"><div><p class="footer-title">Thank you for visiting.</p><small>SUGAR PLANET / 砂糖惑星</small></div><a href="#top" data-local>PAGE TOP ↑</a></div></footer>
 <nav class="fixed-nav" aria-label="小説と感想へのリンク"><a class="read" href="https://xmypage.syosetu.com/mypage/novellist/xid/x5089cs/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 3 5 4 3 4v15c4 0 6 0 9 2 3-2 5-2 9-2V4c-2 0-6-1-9 2v15"/></svg>小説を読む</a><a class="love" href="https://wavebox.me/wave/9g3a3n1in9bte24z/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C8 17 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-6 9-10 13Z"/></svg>感想を送る</a></nav>
 <script>
-const menu=document.getElementById('menu-button'),panel=document.getElementById('menu-panel');function closeMenu(){panel.hidden=true;menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{panel.hidden=!panel.hidden;menu.setAttribute('aria-expanded',String(!panel.hidden))});panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!menu.contains(e.target))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeMenu();menu.focus()}});
-</script>
-<script>
-    // novels フォルダ内の「novel.html」「novel2.html」「novel3.html」…を自動検出します。
-    // 各話の <h1> に入力したタイトルを一覧にも表示します。
-    const user = "ZAkamisori";
-    const repository = "sugarplanet";
-    const branch = "main";
-    const chapterDirectory = "novels";
-    const status = document.getElementById("status");
-    const list = document.getElementById("chapter-list");
-
-    function chapterNumber(filename) {
-      const matched = /^novel(\d+)?\.html$/i.exec(filename);
-      if (!matched) return null;
-      return matched[1] ? Number(matched[1]) : 1;
-    }
-
-    function chapterPath(filename) {
-      return `${chapterDirectory}/${encodeURIComponent(filename)}`;
-    }
-
-    async function getTitle(filename, number) {
-      try {
-        const response = await fetch(chapterPath(filename));
-        if (!response.ok) throw new Error("本文を取得できませんでした");
-        const html = await response.text();
-        const documentData = new DOMParser().parseFromString(html, "text/html");
-        const title = documentData.querySelector("h1")?.textContent?.trim();
-        return title || `第${number}話`;
-      } catch {
-        return `第${number}話`;
-      }
-    }
-
-    async function showChapters() {
-      try {
-        const url = `https://api.github.com/repos/${user}/${repository}/contents/${chapterDirectory}?ref=${branch}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("GitHubから一覧を取得できませんでした");
-        const files = await response.json();
-        if (!Array.isArray(files)) throw new Error("ファイルの一覧を読み取れませんでした");
-
-        const chapters = files
-          .filter(file => file.type === "file")
-          .map(file => ({ name: file.name, number: chapterNumber(file.name) }))
-          .filter(file => file.number !== null && Number.isSafeInteger(file.number) && file.number > 0)
-          .sort((a, b) => a.number - b.number || a.name.localeCompare(b.name));
-
-        if (chapters.length === 0) {
-          status.textContent = "まだ公開されている小説はありません。";
-          return;
-        }
-
-        const titles = await Promise.all(chapters.map(chapter => getTitle(chapter.name, chapter.number)));
-        const fragment = document.createDocumentFragment();
-        chapters.forEach((chapter, index) => {
-          const item = document.createElement("li");
-          const link = document.createElement("a");
-          link.className = "chapter-link";
-          link.href = chapterPath(chapter.name);
-
-          const number = document.createElement("span");
-          number.className = "number";
-          number.textContent = `CHAPTER ${String(chapter.number).padStart(2, "0")}`;
-
-          const title = document.createElement("span");
-          title.className = "chapter-title";
-          title.textContent = titles[index];
-
-          const arrow = document.createElement("span");
-          arrow.className = "arrow";
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "→";
-
-          link.append(number, title, arrow);
-          item.append(link);
-          fragment.append(item);
-        });
-        list.replaceChildren(fragment);
-        status.hidden = true;
-      } catch (error) {
-        console.error(error);
-        status.textContent = "一覧を取得できませんでした。時間を置いてページを再読み込みしてください。";
-      }
-    }
-
-    showChapters();
-  </script>
-</body>
-</html>
+const menu=document.getElementById('menu-button'),panel=document.getElementById('menu-panel');function closeMenu(){panel.hidden=true;menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{panel.hidden=!panel.hidden;menu.setAttribute('aria-expanded',String(!panel.hidden))});panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!menu.contains(e.target))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeMenu();menu.focus()}});document.querySelectorAll('[data-local]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}));
+// Keep automatic chapter discovery and title extraction. The initial list is a snapshot of the existing three entries, so a local preview remains useful offline.
+const user='ZAkamisori',repository='sugarplanet',branch='main',chapterDirectory='novels';const statusEl=document.getElementById('status'),list=document.getElementById('chapter-list'),count=document.getElementById('chapter-count');const snapshot={'novel.html':'路地裏で拾った犬が、大企業のCEOでした①','novel2.html':'人外に拾われた軍人の異界暮らし⓵','novel3.html':'人外に拾われた軍人の異界暮らし⓶'};
+function chapterNumber(filename){const m=/^novel(\d+)?\.html$/i.exec(filename);return m?(m[1]?Number(m[1]):1):null}function chapterPath(filename){return `${chapterDirectory}/${encodeURIComponent(filename)}`}
+async function getTitle(filename,number){try{const response=await fetch(chapterPath(filename));if(!response.ok)throw Error();const html=await response.text();return new DOMParser().parseFromString(html,'text/html').querySelector('h1')?.textContent?.trim()||snapshot[filename]||`第${number}話`}catch{return snapshot[filename]||`第${number}話`}}
+async function showChapters(){try{const response=await fetch(`https://api.github.com/repos/${user}/${repository}/contents/${chapterDirectory}?ref=${branch}`);if(!response.ok)throw Error();const files=await response.json();if(!Array.isArray(files))throw Error();const chapters=files.filter(f=>f.type==='file').map(f=>({name:f.name,number:chapterNumber(f.name)})).filter(f=>Number.isSafeInteger(f.number)&&f.number>0).sort((a,b)=>a.number-b.number||a.name.localeCompare(b.name));const titles=await Promise.all(chapters.map(c=>getTitle(c.name,c.number)));const fragment=document.createDocumentFragment();chapters.forEach((c,i)=>{const item=document.createElement('li'),link=document.createElement('a');link.className='chapter-link';link.href=chapterPath(c.name);const number=document.createElement('span');number.className='number';number.append('CHAPTER');const digit=document.createElement('b');digit.textContent=String(c.number).padStart(2,'0');number.append(digit);const title=document.createElement('span');title.className='chapter-title';title.textContent=titles[i];const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='→';link.append(number,title,arrow);item.append(link);fragment.append(item)});list.replaceChildren(fragment);count.textContent=String(chapters.length).padStart(2,'0')+' ENTRIES';statusEl.hidden=chapters.length!==0;if(!chapters.length)statusEl.textContent='まだ公開されている小説はありません。'}catch{statusEl.textContent='最新の一覧を取得できないため、確認済みの作品を表示しています。';statusEl.hidden=false}}showChapters();
+</script></body></html>
