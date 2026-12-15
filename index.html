@@ -29,16 +29,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #ce4e81; outline-off
 .site-container { width: min(1120px, 100% - 52px); margin: 0 auto; }
 .site-header {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  min-height: 94px; padding: 12px 4px;
+  min-height: 94px; padding: 12px 4px; position: relative;
 }
     .top-charm { display: block; width: min(520px, 86%); height: auto; margin: 6px auto 4px; }
     .top-banner { display: block; width: 100%; height: auto; margin-top: 14px; }
 .brand { text-decoration: none; color: var(--ink); font: 800 15px/1.2 Georgia, serif; letter-spacing: .13em; white-space: nowrap; }
 .brand-symbol { width: 20px; height: 24px; object-fit: contain; margin-right: 5px; vertical-align: -5px; }
 .brand-sub { font: 700 11px/1.2 'Yu Gothic',sans-serif; letter-spacing: .03em; opacity: .85; margin-left: 5px; }
-.top-nav { display: flex; gap: 23px; }
-.top-nav a { font-size: 11px; font-weight: 900; letter-spacing: .09em; text-decoration: none; border-bottom: 1px solid transparent; }
-.top-nav a:hover { border-color: var(--ink); }
+.menu-wrap { position: relative; }
+.menu-button {
+  display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+  font: 800 12px/1 Georgia, serif; letter-spacing: .18em; color: var(--ink);
+  background: #fff7f1; border: 1.5px solid #e6c794; border-radius: 999px;
+  padding: 10px 17px; box-shadow: 3px 3px 0 #e3b7cd;
+  transition: transform .15s, box-shadow .15s;
+}
+.menu-button:hover { transform: translateY(-2px); box-shadow: 3px 5px 0 #e3b7cd; }
+.menu-button svg { width: 16px; height: 12px; color: #ce4e81; }
+.menu-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60;
+  min-width: 196px; padding: 8px; background: #fff7f1;
+  border: 1.5px solid #e6c794; border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(98,59,100,.22);
+}
+.menu-panel[hidden] { display: none; }
+.menu-panel a {
+  display: flex; align-items: baseline; gap: 10px; padding: 11px 14px;
+  border-radius: 10px; text-decoration: none; color: var(--ink);
+  font: 800 12px/1.4 Georgia, serif; letter-spacing: .14em;
+}
+.menu-panel a:hover { background: #f7e3ee; }
+.menu-panel a span { color: #ce4e81; font-size: 10px; letter-spacing: .08em; }
 .hero {
   min-height: 480px; display: grid; grid-template-columns: 1.18fr .82fr;
   overflow: hidden; position: relative; border: 1.5px solid #c98fb4;
@@ -162,9 +183,7 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
   .site-header { min-height: 73px; padding: 7px 2px; }
   .brand { font-size: 12px; letter-spacing: .08em; }
   .brand-sub { display: none; }
-  .top-nav { gap: 13px; }
-  .top-nav a { font-size: 9px; }
-  .top-nav a:last-child { display: none; }
+  .menu-button { font-size: 11px; padding: 9px 14px; }
   .hero { display: flex; flex-direction: column; border-radius: 21px; }
   .hero::after { inset: 8px; border-radius: 15px; }
   .hero-copy { padding: 37px 24px 22px; }
@@ -207,7 +226,6 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
 }
 @media (max-width: 360px) {
   .site-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 11px 3px; }
-  .top-nav a:last-child { display: inline; }
   .hero-copy { padding-left: 18px; padding-right: 18px; }
   .action-copy strong { font-size: 13px; }
 }
@@ -237,11 +255,16 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
   <main class="site-container">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="砂糖惑星 トップへ"><img class="brand-symbol" src="assets/stars.png" alt="" aria-hidden="true"> SUGAR PLANET <span class="brand-sub">/ 砂糖惑星</span></a>
-      <nav class="top-nav" aria-label="ページ内メニュー">
-        <a href="#updates">UPDATES</a>
-        <a href="#more-links">LINKS</a>
-        <a href="#about">ABOUT</a>
-      </nav>
+      <div class="menu-wrap">
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="true">MENU
+          <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14"/></svg>
+        </button>
+        <nav class="menu-panel" id="menu-panel" aria-label="ページ内メニュー" hidden>
+          <a href="#more-links"><span>01</span>LINKS</a>
+          <a href="#updates"><span>02</span>UPDATES</a>
+          <a href="#about"><span>03</span>ABOUT</a>
+        </nav>
+      </div>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
@@ -441,4 +464,29 @@ h2 span { font: 800 14px/1.3 Georgia,serif; letter-spacing: .04em; }
     感想を送る
   </a>
 </nav>
+<script>
+(function () {
+  var button = document.getElementById('menu-button');
+  var panel = document.getElementById('menu-panel');
+  if (!button || !panel) return;
+  function close() {
+    panel.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+  }
+  button.addEventListener('click', function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  });
+  panel.addEventListener('click', function (event) {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('click', function (event) {
+    if (!panel.hidden && !event.target.closest('.menu-wrap')) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') close();
+  });
+})();
+</script>
 </body></html>
